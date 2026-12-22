@@ -626,6 +626,15 @@
 #slots .slot.marked{border-bottom-width:9px}
 #reward{z-index:45}#reward[hidden]{display:none}#reward b.big{color:var(--c)}
 @media(max-width:860px){.room{min-height:640px}}
+/* 平板／手機：防止縮放與畫面亂移 */
+html,body{touch-action:pan-x pan-y;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;max-width:100%}
+@media(min-width:861px){body{position:fixed;inset:0}}
+@media(max-width:860px){html,body{overflow-x:hidden}.layout{grid-template-columns:minmax(0,1fr)}}
+#puzzle-area,#hub,#clockRoom,.room,#lock-panel{overscroll-behavior:contain;min-width:0}
+input[type=text],input[type=number]{font-size:max(16px,1em)}
+#cfgTitle,#cfgCode{font-size:16px}
+#dial,#board{touch-action:none}
 </style>
 </head>
 <body>
@@ -1412,5 +1421,10 @@ function drawClock() {
 
     renderPot(); renderArt(); renderBooks(); renderBag();
   </script>
+<script>
+// iOS Safari 會忽略 user-scalable=no，需另外擋掉縮放手勢
+['gesturestart','gesturechange','gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+</script>
 </body>
 </html>
