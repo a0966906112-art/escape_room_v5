@@ -635,13 +635,173 @@ html,body{width:100%;max-width:100%}
 input[type=text],input[type=number]{font-size:max(16px,1em)}
 #cfgTitle,#cfgCode{font-size:16px}
 #dial,#board{touch-action:none}
+#case{width:100%;max-width:640px;margin:0 auto;background:#2a170b;border:14px solid #7a4a26;border-top-width:22px;border-radius:40px 40px 4px 4px;box-shadow:0 0 0 4px #07060f,inset 0 0 24px #000}
+.tier{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:108px;padding:0 6px;border-bottom:10px solid #7a4a26}
+#shelfRoom #case button{flex:0 1 36px;min-width:0;padding:0;border:2px solid #07060f;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+#case .bk{border-radius:3px 3px 0 0;writing-mode:vertical-rl;box-shadow:inset 0 9px 0 -5px #e8c56a,inset -5px 0 0 rgba(0,0,0,.25)}
+#case .bk.flip{transform:rotate(180deg)}#case .bk.out{transform:translateY(8px) scale(1.08);outline:2px solid #ffd257}
+#shelfRoom #case .prop{flex:0 0 58px;height:76px;background:none;border:0;position:relative;touch-action:none;cursor:grab}
+.prop svg{width:52px;height:68px}
+.hide{position:relative;flex:0 0 58px;display:flex;justify-content:center}.hide .prop{z-index:1}
+#shelfRoom #case .hide .note{position:absolute;bottom:4px;left:14px;height:36px;flex:none;width:30px;background:#f2dca6;color:#43260f}
+#shelfRoom #case .drawer{display:block;width:100%;height:46px;background:#5b3418;font-size:15px}
+#case.shake{animation:sh .3s steps(5) 2}@keyframes sh{50%{transform:translateX(7px)}}
+.next{color:#ffd257;font-weight:700}
+.win>div#labBox{width:min(520px,94vw);max-height:94vh;overflow:auto;padding:14px;box-shadow:inset 0 0 0 5px #c49a58}
+#labSvg{width:100%;background:#f2dca6}#labSvg text{font:700 14px sans-serif;text-anchor:middle;fill:#43260f}
+#labRange{width:100%;height:36px;accent-color:#ffd257}#labEq{font-size:21px;font-weight:800;line-height:2.1}#labEq input{width:58px;text-align:center;font-size:20px}#labSvg{touch-action:none;cursor:grab;max-height:56vh}#labSvg text{pointer-events:none}
+.ea{color:#7cc4ff}.eb{color:#ffb35c}
+.win>div.spread{width:min(620px,94vw);max-height:90vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;padding:12px;background:#6e4324;box-shadow:none}
+.page{background:#f2dca6;color:#43260f;padding:18px 14px;line-height:1.8;min-height:220px;box-shadow:inset 0 0 24px #c49a58}
+.page+.page{border-left:3px solid #8a6a2e}.spread button{grid-column:1/-1;justify-self:center;margin-top:10px}
+.win .page b{display:inline;font-size:inherit;font-weight:800;text-shadow:none;color:inherit}
+.win .page b[style]{font-weight:800}.page hr{border:0;border-top:2px dashed #8a6a2e;margin:14px 0}
+.tier{justify-content:space-evenly;gap:3px}
+#shelfRoom #case .bk{flex:1 1 0;max-width:62px;font-size:18px;justify-content:center;letter-spacing:3px}
+#shelfRoom #case .bk.sym{font-size:28px;color:#ffd257}
+#shelfRoom #case .hide{flex:0 0 64px}
+@media(max-width:480px){#shelfRoom #case .bk{font-size:13px;letter-spacing:0}.win>div.spread{grid-template-columns:1fr}.page{min-height:0}}
+.win>div#labBox{position:relative;width:min(480px,96vw,calc((100vh - 60px)*.766));padding:0;background:none;border:0;box-shadow:none;overflow:visible}
+#labSvg{display:block;width:100%;max-height:none;background:none;touch-action:none;filter:drop-shadow(0 12px 18px #000)}
+#labSvg .tag{font:800 14px sans-serif;fill:#fff;stroke:#12070a;stroke-width:3px;paint-order:stroke}
+#labSvg .eq{font:800 19px serif;fill:#43260f}#labSvg .stone{cursor:grab}#knob{cursor:pointer}#knob:focus-visible circle{stroke:#fff}
+#shelfRoom #labClose{position:absolute;right:-6px;top:-10px;z-index:1;width:36px;height:36px;padding:0;border-radius:50%}
+</style>
+<style>
+/* 一頁到底：不需要捲動 */
+html,body{height:100%!important;overflow:hidden!important}
+body{position:fixed!important;inset:0}
+.layout{height:100%!important;min-height:0;grid-template-rows:minmax(0,1fr);padding:10px;gap:10px}
+#hub,#puzzle-area,#clockRoom,.room{height:100%;min-height:0!important;overflow:hidden!important;padding:10px!important}
+.fit{width:100%;flex:0 0 auto!important;display:flex;flex-direction:column;align-items:center;gap:8px}
+#hub .fit,#puzzle-area .fit{align-items:stretch}
+.fit>*{flex-shrink:0}
+/* 書架：壓緊高度 */
+#shelfRoom .tier{height:88px}
+#shelfRoom #case .bk{zoom:.82}
+#shelfRoom #case .drawer{height:34px}
+#case{border-width:8px 12px 12px}
+#shelfRoom .shelfRow{display:flex;gap:10px;align-items:stretch;justify-content:center;align-self:stretch}
+#shelfRoom .shelfRow>.paper{flex:1;margin:0;width:auto;font-size:14px;line-height:1.5;padding:6px 10px;text-align:left}
+#shelfRoom .shelfRow>.shelf{flex:0 0 auto;width:auto;margin:0;padding:8px 8px 0}
+#shelfRoom .plank{min-height:0;flex-wrap:nowrap}
+#shelfRoom #case .cbook,#shelfRoom .cbook{width:52px;height:82px}
+#lockBtn,#lockClose{display:none}
+@media(max-width:860px){
+.layout{grid-template-columns:minmax(0,1fr)!important;padding-bottom:64px}
+#lock-panel{position:fixed;inset:8px;z-index:60;overflow:hidden}
+#lock-panel:not(.open){display:none}
+#lockBtn{display:block;position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:30;font:700 18px sans-serif;padding:10px 28px;border-radius:30px;border:3px solid #07060f;background:#ffd257;color:#2b1a05}
+#lockClose{display:block;font:700 16px sans-serif;padding:8px;border-radius:10px;border:1px solid #888;background:none;color:inherit}
+#shelfRoom .shelfRow{flex-direction:column}
+#shelfRoom .shelfRow>.shelf{align-self:center}
+}
+</style>
+<style>
+/* 密碼鎖收成按鈕，房間使用整個螢幕 */
+.layout{grid-template-columns:minmax(0,1fr)!important;padding:8px!important}
+#lock-panel{position:fixed;z-index:60;top:8px;bottom:8px;left:50%;width:min(420px,calc(100vw - 16px));transform:translateX(-50%);overflow:hidden;box-shadow:0 0 0 100vmax rgba(5,4,14,.75)}
+#lock-panel:not(.open){display:none}
+#lockBtn{display:block;position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:30;font:700 20px sans-serif;padding:11px 36px;border-radius:30px;border:3px solid #07060f;background:#ffd257;color:#2b1a05;cursor:pointer}
+#lock-panel .fit{align-items:stretch}
+#lockClose{display:block;font:700 18px sans-serif;padding:10px;border-radius:10px;border:1px solid #888;background:none;color:inherit;cursor:pointer}
+.room .fit,#clockRoom .fit,#puzzle-area .fit{font-size:18px}
+.room button,#clockRoom button{font-size:19px!important;min-height:48px;min-width:48px}
+.paper,.room p,#clockRoom p{font-size:19px}
+.cols{display:contents}
+#portrait{width:min(190px,45%)}
+@media(orientation:landscape){
+.cols{display:flex;gap:18px;align-self:stretch;justify-content:center;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;flex:1 1 0}
+#puzzle-area .col{align-items:stretch}
+#shelfRoom .colA{flex:1.5 1 0}
+#shelfRoom .shelfRow{flex-direction:column;align-items:center}
+#shelfRoom .shelfRow>.paper{flex:none;align-self:stretch;width:100%;font-size:19px}
+#shelfRoom .tier{height:min(120px,15.5vh);min-height:88px}
+#shelfRoom #case .bk{zoom:1;font-size:19px;max-height:100%}
+#shelfRoom #case .drawer{height:46px;min-height:0}
+#shelfRoom .cbook{width:68px;height:100px;font-size:22px!important}
+#clockRoom .colA{flex:0 0 auto}
+#dial{width:min(62vh,44vw)!important;min-width:0}
+#potionRoom #pot{width:min(44vh,100%)}
+#potionRoom .bottle{min-width:96px}.bottle svg{width:44px}
+#artRoom .fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);column-gap:18px;align-content:center;justify-items:center}
+#artRoom .fit>*{grid-column:1}
+#artRoom .fit>:first-child{grid-column:1/-1}
+#artRoom .fit>#board{grid-column:2;grid-row:2/span 5;width:100%;max-height:68vh;align-self:center}
+#artRoom #portrait{width:min(200px,30vh)}
+}
+</style>
+<style>
+#door{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#141026}
+#door[hidden]{display:none}#shelfRoom #door .back{position:absolute;left:10px;top:10px;z-index:1}#door .plus{font:800 44px sans-serif;fill:#fff6b0;text-anchor:middle}
+#doorSvg{width:min(98vw,calc((100vh - 70px)*1.29));height:auto;max-height:calc(100vh - 70px);touch-action:none;cursor:grab}
+@media(orientation:portrait){#doorSvg{width:min(98vw,calc((100vh - 70px)*.457))}}
+#door .tag{font:800 17px sans-serif;fill:#fff;stroke:#12070a;stroke-width:3px;paint-order:stroke;text-anchor:middle;pointer-events:none}
+#door .num{font:800 20px serif;fill:#ffd257;text-anchor:middle}#door .arrow{font:800 26px sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}
+#door .side{font:800 19px sans-serif;fill:#2b1a05;text-anchor:middle}#door .banner{font:800 21px serif;fill:#fff6b0;stroke:#12070a;stroke-width:4px;paint-order:stroke;text-anchor:middle;pointer-events:none}
+#door .eq{font:800 19px serif;fill:#ffd257;text-anchor:middle}
+#shelfRoom #doorMsg{color:#ffd257;font-weight:800;margin:0}
+#doorSvg{overflow:visible}
+#doorSvg.jolt{animation:jolt .35s steps(6)}@keyframes jolt{20%{translate:-7px 3px}40%{translate:6px -4px}60%{translate:-4px 2px}80%{translate:3px -1px}}
+.fx .spark{animation:spark .9s ease-out forwards}@keyframes spark{to{transform:translate(var(--x),var(--y));opacity:0}}
+.fx .ring{fill:none;stroke:#fff6b0;stroke-width:8;transform-box:fill-box;transform-origin:center;animation:ring .7s ease-out forwards}@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fx{display:none}#doorSvg.jolt{animation:none}}
+
+</style>
+<style>
+#case{position:relative;perspective:900px}
+#case .leaf{position:absolute;top:-4px;bottom:-4px;width:calc(50% + 6px);z-index:5;background:linear-gradient(90deg,#4a2812,#7a4a26 50%,#4a2812);border:4px solid #12070a;box-shadow:inset 0 0 0 6px #c49a58;display:flex;flex-direction:column;justify-content:space-around;align-items:center;transition:transform 2s cubic-bezier(.5,0,.3,1),filter 2s;backface-visibility:visible}
+#case .leaf i{width:70%;height:22%;border:4px solid #2a170b;border-radius:8px}
+#case .leaf.l{left:-10px;transform-origin:left center}#case .leaf.r{right:-10px;transform-origin:right center}
+#case.swing .leaf.l{transform:rotateY(-108deg);filter:brightness(.55)}#case.swing .leaf.r{transform:rotateY(108deg);filter:brightness(.55)}
+#case.swing{box-shadow:0 0 0 4px #07060f,0 0 50px 14px #ffd257aa,inset 0 0 24px #000}
+#door.opening{transition:opacity .5s;opacity:0}
+.win>div#runeBox{width:min(520px,96vw);max-height:96vh;overflow:auto;padding:12px 16px}
+#runeBox h2{margin:0}#runeBox p{margin:4px 0;font-weight:700;min-height:1.4em}
+#runeSvg{display:block;width:100%;max-height:40vh;touch-action:none}#runeSvg g[data-seg]{cursor:grab}#runeSvg .tag{font:800 14px sans-serif;fill:#fff;stroke:#12070a;stroke-width:3px;paint-order:stroke;text-anchor:middle;pointer-events:none}#runeSvg .arr{font:800 22px sans-serif;fill:#fff;stroke:#12070a;stroke-width:3px;paint-order:stroke;text-anchor:middle;pointer-events:none}#runeStones[hidden],#runeSlots[hidden],#runeGo[hidden]{display:none!important}#runeSvg .dim{font:800 16px sans-serif;fill:#ffd257;text-anchor:middle}#runeSvg .q{font:800 28px serif;fill:#f6dc8c;text-anchor:middle}
+#shelfRoom .socket{min-width:96px;background:#14080b;border-color:#c49a58}
+#shelfRoom .rstone{min-width:92px;background:#6c2f96}#shelfRoom .rstone:disabled{opacity:.25}
+#runeSlots{margin:8px 0;font-size:24px;font-weight:800}
+</style>
+<style>#door .tag.whole{font-size:24px;stroke-width:4px}#runeSvg .tag.whole{font-size:19px}</style>
+<style>
+#smart{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#141026}#smart[hidden]{display:none}
+#smartSvg{width:min(98vw,calc((100vh - 70px)*1.744));max-height:calc(100vh - 70px);touch-action:none;cursor:grab}
+@media(orientation:portrait){#smartSvg{width:min(98vw,calc((100vh - 70px)*.65))}}
+#shelfRoom #smartClose{position:absolute;left:10px;bottom:10px;z-index:1}#shelfRoom #smartMsg{color:#ffd257;font-weight:800;margin:0;min-height:1.6em;text-align:center;padding:0 8px}
+#smartSvg .title{font:800 30px serif;fill:#ffd257;text-anchor:middle}#smartSvg .dim{font:800 19px sans-serif;fill:#f6dc8c;text-anchor:middle}#smartSvg .hint{font:800 18px sans-serif;fill:#fff;text-anchor:middle}
+#smartSvg .tag{font:800 22px sans-serif;fill:#fff;stroke:#12070a;stroke-width:4px;paint-order:stroke;text-anchor:middle;pointer-events:none}#smartSvg .tag.whole{font-size:28px}
+#smartSvg .arr{font:800 28px sans-serif;fill:#fff;stroke:#12070a;stroke-width:3px;paint-order:stroke;text-anchor:middle;pointer-events:none}#smartSvg .plus{font:800 44px sans-serif;fill:#fff6b0;text-anchor:middle}
+#smartSvg .log{font:800 23px serif;fill:#ffd257}#strip,#smartSvg g[data-k]{cursor:grab}
+</style>
+<style>
+#shelfRoom #case .tier.tomes{height:auto;gap:18px;padding:14px 10px 10px;justify-content:center;align-items:flex-end}
+#shelfRoom #case .tome{flex:1 1 0;max-width:110px;height:min(190px,28vh);min-height:130px;border:3px solid #07060f;border-radius:6px 6px 2px 2px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 4px;box-shadow:inset 0 12px 0 -6px #e8c56a,inset 0 -12px 0 -6px #e8c56a,inset -8px 0 0 rgba(0,0,0,.25)}
+#case .tome span{writing-mode:vertical-rl;font-size:21px;letter-spacing:3px}#case .tome em{font-style:normal;font-size:28px}#case .tome em svg,.drawer svg{width:46px}
+#case .tome.open{box-shadow:0 0 16px 4px #ffd257aa}
+#shelfRoom #case .tier.colors{height:auto;flex-direction:column;align-items:center;gap:8px;padding:10px}
+#shelfRoom .tier.colors .plank{border:0;min-height:0}
+#shelfRoom #case .drawer{height:auto;padding:8px}.holes svg{vertical-align:middle;margin:0 4px}
+.recess{margin:20px auto;width:130px;height:130px;background:#2a170b;border:6px solid #8a6a2e;box-shadow:inset 0 8px 16px #000;display:grid;place-items:center}.recess svg{width:96px}
+</style>
+<style>
+#shelfRoom #case .tome{position:relative;justify-content:center;padding:14px 4px;box-shadow:inset 14px 0 0 rgba(0,0,0,.35),inset 0 0 0 7px transparent,inset 0 0 0 9px #e8c56a;border-radius:5px 9px 9px 5px}
+#shelfRoom #case .tome span{margin-right:8px}
+#case .tome i{position:absolute;right:-9px;top:50%;margin-top:-22px;width:30px;height:44px;border-radius:7px;background:radial-gradient(circle at 50% 40%,#2a170b 0 5px,#e8c56a 6px);border:3px solid #3b2110;box-shadow:-12px 0 0 -4px #3b2110}
+#case .tome.loose i{background:#e8c56a;transform:rotate(38deg);transform-origin:left top}
+#case .tome em{position:absolute;left:14px;right:0;bottom:10px}#case .tome em svg{width:40px}
+#smartSvg{width:min(98vw,calc((100vh - 70px)*1.87))!important}@media(orientation:portrait){#smartSvg{width:min(98vw,calc((100vh - 70px)*.733))!important}}
+#smartSvg .log{fill:#43260f}#smartSvg .ink{font:800 24px serif;fill:#43260f;text-anchor:middle}#smartSvg .ink.head{font-size:36px}#smartSvg .ink.small{font-size:20px}
+#smartSvg .pull{font:800 26px sans-serif;fill:#3b2110;text-anchor:middle}#smartSvg .free{animation:tug 1s infinite;cursor:grab}@keyframes tug{50%{transform:translateX(-8px)}}#theKey{cursor:pointer}
+#smartSvg .over{animation:blink .6s infinite}@keyframes blink{50%{opacity:.45}}
 </style>
 </head>
 <body>
   <div class="layout">
     <section id="hub" aria-label="地城大廳">
   <h1>地城大廳</h1><p id="hubMsg" aria-live="polite">選一個物件開始調查，隨時可以回來換別的。</p>
-  <div class="objs"><button type="button" class="obj" data-i="0"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#8d89a8" d="M2 3h12v12h-12z"/><path fill="#63f5b0" d="M4 5h8v3h-8z"/><path fill="#f29a1f" d="M4 10h2v4h-2z"/><path fill="#f29a1f" d="M7 10h2v4h-2z"/><path fill="#f29a1f" d="M10 10h2v4h-2z"/><path fill="#ffd257" d="M6 1h4v2h-4z"/></svg><span>符文機器</span><small>進入</small></button><button type="button" class="obj locked" data-i="1"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#a06a3a" d="M2 4h12v3h-12z"/><path fill="#6e4324" d="M2 7h12v7h-12z"/><path fill="#ffd257" d="M2 7h12v1h-12z"/><path fill="#ffd257" d="M7 7h2v3h-2z"/><path fill="#ffd257" d="M3 4h1v10h-1z"/><path fill="#ffd257" d="M12 4h1v10h-1z"/></svg><span>上鎖寶箱</span><small>需要密碼</small></button><button type="button" class="obj" data-i="2"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6e4324" d="M2 1h12v14h-12z"/><path fill="#d9472b" d="M3 3h2v4h-2z"/><path fill="#2f7fe0" d="M6 2h2v5h-2z"/><path fill="#63f5b0" d="M9 3h3v4h-3z"/><path fill="#ffd257" d="M3 9h3v5h-3z"/><path fill="#d9472b" d="M8 10h2v4h-2z"/><path fill="#2f7fe0" d="M11 9h2v5h-2z"/></svg><span>舊書架</span><small>進入</small></button><button type="button" class="obj" data-i="3"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6e4324" d="M4 1h8v14h-8z"/><path fill="#f2dca6" d="M5 3h6v6h-6z"/><path fill="#07060f" d="M7 4h1v3h-1z"/><path fill="#07060f" d="M7 6h3v1h-3z"/><path fill="#ffd257" d="M7 10h2v3h-2z"/></svg><span>停擺的鐘</span><small>進入</small></button><button type="button" class="obj" data-i="4"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffd257" d="M2 2h12v12h-12z"/><path fill="#2b2747" d="M3 3h10v10h-10z"/><path fill="#f2c49a" d="M6 4h4v4h-4z"/><path fill="#d9472b" d="M5 8h6v5h-6z"/></svg><span>神祕畫像</span><small>進入</small></button><button type="button" class="obj" data-i="5"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#a06a3a" d="M1 11h14v2h-14z"/><path fill="#6e4324" d="M2 13h2v2h-2z"/><path fill="#6e4324" d="M12 13h2v2h-2z"/><path fill="#63f5b0" d="M3 6h3v5h-3z"/><path fill="#c9c4e6" d="M4 4h1v2h-1z"/><path fill="#d96adf" d="M9 7h4v4h-4z"/><path fill="#c9c4e6" d="M10 4h2v3h-2z"/></svg><span>藥水桌</span><small>進入</small></button></div>
+  <div class="objs"><button type="button" class="obj" data-i="0"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#8d89a8" d="M2 3h12v12h-12z"/><path fill="#63f5b0" d="M4 5h8v3h-8z"/><path fill="#f29a1f" d="M4 10h2v4h-2z"/><path fill="#f29a1f" d="M7 10h2v4h-2z"/><path fill="#f29a1f" d="M10 10h2v4h-2z"/><path fill="#ffd257" d="M6 1h4v2h-4z"/></svg><span>符文機器</span><small>進入</small></button><button type="button" class="obj locked" data-i="1"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#a06a3a" d="M2 4h12v3h-12z"/><path fill="#6e4324" d="M2 7h12v7h-12z"/><path fill="#ffd257" d="M2 7h12v1h-12z"/><path fill="#ffd257" d="M7 7h2v3h-2z"/><path fill="#ffd257" d="M3 4h1v10h-1z"/><path fill="#ffd257" d="M12 4h1v10h-1z"/></svg><span>上鎖寶箱</span><small>點我輸入密碼</small></button><button type="button" class="obj" data-i="2"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6e4324" d="M2 1h12v14h-12z"/><path fill="#d9472b" d="M3 3h2v4h-2z"/><path fill="#2f7fe0" d="M6 2h2v5h-2z"/><path fill="#63f5b0" d="M9 3h3v4h-3z"/><path fill="#ffd257" d="M3 9h3v5h-3z"/><path fill="#d9472b" d="M8 10h2v4h-2z"/><path fill="#2f7fe0" d="M11 9h2v5h-2z"/></svg><span>舊書架</span><small>進入</small></button><button type="button" class="obj" data-i="3"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#6e4324" d="M4 1h8v14h-8z"/><path fill="#f2dca6" d="M5 3h6v6h-6z"/><path fill="#07060f" d="M7 4h1v3h-1z"/><path fill="#07060f" d="M7 6h3v1h-3z"/><path fill="#ffd257" d="M7 10h2v3h-2z"/></svg><span>停擺的鐘</span><small>進入</small></button><button type="button" class="obj" data-i="4"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffd257" d="M2 2h12v12h-12z"/><path fill="#2b2747" d="M3 3h10v10h-10z"/><path fill="#f2c49a" d="M6 4h4v4h-4z"/><path fill="#d9472b" d="M5 8h6v5h-6z"/></svg><span>神祕畫像</span><small>進入</small></button><button type="button" class="obj" data-i="5"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#a06a3a" d="M1 11h14v2h-14z"/><path fill="#6e4324" d="M2 13h2v2h-2z"/><path fill="#6e4324" d="M12 13h2v2h-2z"/><path fill="#63f5b0" d="M3 6h3v5h-3z"/><path fill="#c9c4e6" d="M4 4h1v2h-1z"/><path fill="#d96adf" d="M9 7h4v4h-4z"/><path fill="#c9c4e6" d="M10 4h2v3h-2z"/></svg><span>藥水桌</span><small>進入</small></button></div>
 </section>
 <section id="clockRoom" hidden aria-label="停擺的鐘">
   <div class="chead"><button id="clockBack" type="button">回大廳</button><h1>停擺的鐘</h1></div>
@@ -725,12 +885,26 @@ input[type=text],input[type=number]{font-size:max(16px,1em)}
 
 <section id="shelfRoom" class="room" hidden aria-label="舊書架">
   <div class="row"><button type="button" class="back">回大廳</button><h1>舊書架</h1></div>
-  <p>有些舊書裡夾著紙條。找出紙條，把四本彩色魔法書排回正確順序。</p>
-  <div class="shelf"><div class="plank" id="oldBooks"></div></div>
+  <p class="next" id="nextHint" aria-live="polite"></p>
+  <div id="case"></div>
+  <p class="msg" id="shelfMsg" aria-live="polite"></p>
   <div class="paper"><b>找到的紙條 <span id="clueCount">0</span>／4</b><ul class="clues" id="clues"></ul></div>
   <div class="shelf"><div class="plank" id="colorShelf"></div></div>
   <div class="row"><span>點兩本書可以交換位置</span><button type="button" class="go" id="shelfBtn">把書推到底</button></div>
-  <p class="msg" id="shelfMsg" aria-live="polite"></p>
+  <div class="win" id="door" aria-label="上鎖的書櫃門">
+    <button type="button" class="back">回大廳</button>
+    <svg id="doorSvg"></svg>
+    <p id="doorMsg" aria-live="polite"></p>
+  </div>
+  <div class="win" id="smart" aria-label="智慧鎖" hidden>
+    <button type="button" id="smartClose">闔上書本</button>
+    <svg id="smartSvg"></svg>
+    <p id="smartMsg" aria-live="polite"></p>
+  </div>
+  <div class="win" id="openBook" role="dialog" aria-modal="true" hidden><div class="spread">
+    <div class="page" id="pageL"></div><div class="page" id="pageR"></div>
+    <button type="button" id="bookClose">闔上書本</button>
+  </div></div>
 </section>
 
 <section id="chestRoom" class="room" hidden aria-label="寶箱">
@@ -1087,7 +1261,7 @@ input[type=text],input[type=number]{font-size:max(16px,1em)}
     });
 
     document.addEventListener('keydown', (e) => {
-      if (document.getElementById('settingsModal').classList.contains('show') || e.target.tagName === 'INPUT') return;
+      if (!document.getElementById('lock-panel').classList.contains('open') || document.getElementById('settingsModal').classList.contains('show') || e.target.tagName === 'INPUT') return;
       if (/^[0-9]$/.test(e.key)) inputDigit(e.key);
       else if (e.key === 'Backspace') backspace();
       else if (e.key === 'Enter') submitCode();
@@ -1148,7 +1322,7 @@ input[type=text],input[type=number]{font-size:max(16px,1em)}
 
     const hub = document.getElementById('hub'), room = document.getElementById('puzzle-area');
     hub.querySelectorAll('.obj').forEach(b => b.addEventListener('click', () => {
-      if (b.classList.contains('locked')) { document.getElementById('hubMsg').textContent = '寶箱紋風不動。也許要先解開旁邊的密碼鎖……'; beep(160, 0.2, 'sawtooth'); return; }
+      if (b.classList.contains('locked')) { document.getElementById('lock-panel').classList.add('open'); return; }
       hub.hidden = true; $(ROOMS[b.dataset.i]).hidden = false;
     }));
     function toHub() {
@@ -1164,7 +1338,7 @@ input[type=text],input[type=number]{font-size:max(16px,1em)}
 const NOTES = [
       '紙條一：<br>停擺的古老鐘，<br>鐘下繫有一鈴。<br>天時地利人和，<br>以鈴聲喚醒鐘。',
       '紙條二：<br>我和你總是在繞圓，<br>我走你也走，<br>一大步三十小步，<br>我走一大步你踏十二大步。',
-      '紙條三：<br>我們肩並肩一起前行，<br>每一次走你都回到原地。<br>第一次，我離開你四分之一，<br>第二次，我又走了二分之一，<br>我捨不得，回頭走了60小步。<br>我選擇停在這裡，最美的距離。'
+      '紙條三：<br>我們肩並肩一起前行，<br>每一次走你都回到原地。<br>第一次，我離開你四分之一，<br>第二次，我又走了二分之一，<br>我捨不得，回頭走了六分之一。<br>我選擇停在這裡，最美的距離。'
     ];
 function drawClock() {
       const hDeg = hour * 30;
@@ -1332,7 +1506,8 @@ function drawClock() {
       s += verts.map(v => `<circle cx="${v[0] * 20}" cy="${v[1] * 20}" r="8" fill="#ffd257" stroke="#07060f" stroke-width="3"/>`).join('');
       board.innerHTML = s;
     }
-    function cell(e) { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(board.getScreenCTM().inverse()); return [p.x / 20, p.y / 20]; }
+    const svgPoint = (el, e) => { const r = el.getBoundingClientRect(), v = el.viewBox.baseVal, k = Math.min(r.width / v.width, r.height / v.height); return [v.x + (e.clientX - r.left - (r.width - v.width * k) / 2) / k, v.y + (e.clientY - r.top - (r.height - v.height * k) / 2) / k]; };
+    function cell(e) { const [x, y] = svgPoint(board, e); return [x / 20, y / 20]; }
     board.addEventListener('pointerdown', e => {
       if (art >= 4) return;
       const [x, y] = cell(e), d = verts.map(v => Math.hypot(v[0] - x, v[1] - y)), m = Math.min(...d);
@@ -1369,20 +1544,436 @@ function drawClock() {
       `${nameOf(C)}緊緊貼著${nameOf(B)}的右邊。`,
       `${nameOf(D)}站在${nameOf(C)}的右邊。`
     ];
-    const TITLES = ['龍語', '星圖', '草藥', '地城', '咒文', '食譜', '礦石', '王史', '怪物', '航海', '占卜', '童話'];
-    const hiding = TITLES.map((_, i) => [Math.random(), i]).sort((a, b) => a[0] - b[0]).slice(0, 4).map(x => x[1]);
-    const found = [];
-    TITLES.forEach((t, i) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'book-s';
-      b.textContent = t; b.style.height = `${74 + (i * 7) % 24}px`;
-      b.onclick = () => {
-        const k = hiding.indexOf(i); b.classList.add('done');
-        if (k < 0) { beep(160, 0.06); return void ($('shelfMsg').textContent = `《${t}》裡只有灰塵……咳咳。`); }
-        if (!found.includes(k)) { found.push(k); $('clues').insertAdjacentHTML('beforeend', `<li>📜 ${CLUES[k]}</li>`); $('clueCount').textContent = found.length; }
-        beep(700, 0.1, 'triangle'); $('shelfMsg').textContent = `《${t}》裡掉出一張紙條！`;
+    // 書櫃門的三道鎖：放滿 4 × 10 後，一層旋轉、二層左右拉開、三層上推下推上推
+    const svg = $('doorSvg');
+    const LOCKS = [ // [排數, 寬]；後兩道只有一種拼法
+      [[4, 10]],
+      [[4, 7], [4, 2], [3, 8], [4, 8], [3, 2]],
+      [[4, 6], [4, 3], [3, 5], [4, 5], [3, 2], [4, 2]]
+    ];
+    const HOW = ['拼滿後，抓住右邊往上扳', '拼滿後，把兩塊往左右拉開', '拼滿後，三塊依序往上、下、上推'];
+    const GEMS = ['#3b82f6', '#e8901c', '#22a46b', '#a855c8', '#c9a017', '#d9472b'];
+    const U = 22, GX = 60, W = 10 * U, H = 4 * U, holeY = i => 44 + i * 140;
+    let lv3 = 0, held = null, busy = false, tall = false;
+    const made = LOCKS.map(list => list.map(([h, w], i) => ({ i, h, w, on: null, dx: 0, dy: 0, done: false })));
+    const trayPos = () => {
+      if (lv3 > 2) return;
+      let x = 0, y = 0; const x0 = tall ? 24 : 412, y0 = tall ? 462 : 40, max = tall ? 312 : 260;
+      made[lv3].forEach(t => { if (x + t.w * U > max) { x = 0; y += 96; } t.hx = x0 + x; t.hy = y0 + y; x += t.w * U + 8; });
+    };
+    const full = i => made[i].reduce((n, t) => n + (t.on ? t.w * t.h : 0), 0) === 40;
+    const sorted = i => made[i].filter(t => t.on).sort((a, b) => a.on[0] - b.on[0]);
+    const dirs = i => i === 1 ? [[-1, 0], [1, 0]] : [[0, -1], [0, 1], [0, -1]];
+    const joined = i => `4 × (${sorted(i).map(t => t.w).join(' ＋ ')})`, apart = i => sorted(i).map(t => `4 × ${t.w}`).join(' ＋ ');
+    function stone(t, x, y, i, bare) {
+      const w = t.w * U - 2, h = t.h * U - 2; let lines = '';
+      for (let c = 1; c < t.w; c++) lines += `M${x + c * U - 1} ${y + 2}v${h - 4}`;
+      for (let r = 1; r < t.h; r++) lines += `M${x + 2} ${y + r * U - 1}h${w - 4}`;
+      return `<g data-i="${t.i}" data-lock="${i}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${GEMS[t.i]}" stroke="#12070a" stroke-width="2"/><path d="${lines}" stroke="#fff" stroke-opacity=".5"/>${bare ? '' : `<text x="${x + w / 2}" y="${y + h / 2 + 6}" class="tag">${t.h}×${t.w}</text>`}</g>`;
+    }
+    // 密碼鎖的鎖扣：pop 0＝扣住，1＝彈開
+    function shackle(x1, x2, y, pop) {
+      const d = `M${x1} ${y + 12}V${y - 14}Q${x1} ${y - 32} ${x1 + 20} ${y - 32}H${x2 - 20}Q${x2} ${y - 32} ${x2} ${y - 14}V${y + 12}`;
+      return `<g pointer-events="none" fill="none" transform="translate(0 ${-30 * pop}) rotate(${-24 * pop} ${x1} ${y + 12})"><path d="${d}" stroke="#12070a" stroke-width="17"/><path d="${d}" stroke="#c3c9d6" stroke-width="11"/><path d="${d}" stroke="#fff" stroke-opacity=".7" stroke-width="3"/></g>`;
+    }
+    const ridges = (x, w, y) => { let d = ''; for (let i = 6; i < w - 4; i += 7) d += `M${x + i} ${y}v6`; return `<path pointer-events="none" d="${d}" stroke="#5a3218" stroke-width="2.5"/>`; };
+    function draw() {
+      tall = innerHeight > innerWidth; trayPos();
+      svg.setAttribute('viewBox', tall ? '-20 -124 400 874' : '-40 -124 740 574');
+      let g = `<rect x="6" y="4" width="328" height="440" rx="14" fill="#5a3218" stroke="#c49a58" stroke-width="6"/><path d="M170 8v432" stroke="#2a170b" stroke-width="4"/>`;
+      // 拼滿後，鎖本身沿著接縫分成幾段，跟方塊一起動
+      for (const i of [1, 2, 0]) {
+        const y = holeY(i), open = i < lv3, split = full(i);
+        const parts = split ? sorted(i) : [{ on: [0, 0], w: 10, dx: 0, dy: 0 }];
+        const angle = i !== 0 ? 0 : lv3 > 0 ? -45 : (held?.spin ?? turned);
+        g += `<g opacity="${i > lv3 ? .35 : 1}" transform="rotate(${angle} ${GX - 4} ${y + H / 2})">`;
+        if (i === 2) g += shackle(GX + 50, GX + W - 50, y - 9, lv3 > 2 ? 1 : bolt / 330);
+        parts.forEach((p, k) => {
+          const x = GX + p.on[0] * U, l = k === 0 ? 9 : 0, r = k === parts.length - 1 ? 9 : 0;
+          g += `<g transform="translate(${p.dx} ${p.dy})"><rect x="${x - l}" y="${y - 9}" width="${p.w * U + l + r - 1}" height="${H + 16}" rx="6" fill="${open ? '#7df0d0' : split && i === lv3 ? '#ffd257' : '#c49a58'}" stroke="#12070a" stroke-width="2"/>`;
+          for (let c = 0; c < p.w; c++) for (let q = 0; q < 4; q++) g += `<rect x="${x + c * U}" y="${y + q * U}" width="${U - 2}" height="${U - 2}" fill="#2a1418" stroke="#8a6a2e" stroke-opacity=".6"/>`;
+          if (i === 2 && split) g += ridges(x - l, p.w * U + l + r, y - 8) + ridges(x - l, p.w * U + l + r, y + H + 1);
+          g += made[i].filter(t => t.on && (split ? t === p : !(held && held.t === t))).map(t => stone(t, GX + t.on[0] * U, y + t.on[1] * U, i, i > 0 && split)).join('');
+          [x + 5 - l, x + p.w * U - 6 + r].forEach(cx => g += `<circle cx="${cx}" cy="${y - 4}" r="2.5" fill="#5a3218"/><circle cx="${cx}" cy="${y + H + 2}" r="2.5" fill="#5a3218"/>`);
+          if (i === lv3 && split && !p.done) g += `<text x="${i === 0 ? x + p.w * U - 16 : x + p.w * U / 2}" y="${y + 24}" class="arrow">${i === 0 ? '⇧' : i === 1 ? ['⇦', '⇨'][k] : ['⇧', '⇩', '⇧'][k]}</text>`;
+          g += '</g>';
+        });
+        if (i === 2 && split) {
+        }
+        if (i > 0 && split) {
+          const merged = i >= lv3 && !parts.every(p => p.done);
+          if (merged) g += `<text x="${GX + W / 2}" y="${y + H / 2 + 7}" class="tag whole">${joined(i).replace(/ /g, '')}</text>`;
+          else parts.forEach(p => g += `<text x="${GX + (p.on[0] + p.w / 2) * U + p.dx}" y="${y + p.dy + H / 2 + 6}" class="tag">4×${p.w}</text>`);
+        }
+        if (i === 1 && split && parts.every(p => p.done)) g += `<text x="${GX + parts[1].on[0] * U}" y="${y + H / 2 + 16}" class="plus">＋</text>`;
+        if (i === 0) g += `<circle cx="${GX - 4}" cy="${y + H / 2}" r="9" fill="#f6dc8c" stroke="#12070a" stroke-width="3"/>`;
+        if (!open && !split) g += `<text x="318" y="${y + H / 2 + 6}" class="num">${['一', '二', '三'][i]}</text>`;
+        g += '</g>';
+      }
+      const bx = tall ? 8 : 396, by = tall ? 452 : 28;
+      g += `<rect x="${bx}" y="${by - 8}" width="${tall ? 344 : 296}" height="${tall ? 292 : 424}" rx="12" fill="#1a1430" stroke="#c49a58" stroke-width="2"/>`;
+      if (lv3 < 3) g += made[lv3].filter(t => !full(lv3) && !t.on && !(held && held.t === t)).map(t => stone(t, t.hx, t.hy, lv3)).join('');
+      // 算式紀錄：放滿時先寫括號，拉開後再接下一行
+      const rows = [];
+      for (let i = 0; i <= Math.min(lv3, 2); i++) {
+        if (i === 0) { if (lv3 > 0) rows.push('4 × 10 ＝ 40'); }
+        else if (i < lv3) rows.push(joined(i), `＝ ${apart(i)}`);
+        else if (full(i)) rows.push(joined(i));
+      }
+      if (!tall || lv3 === 3 || full(lv3)) rows.forEach((t, n) => g += `<text x="${bx + (tall ? 172 : 148)}" y="${(tall ? 632 : 332) + n * 24}" class="eq">${t}</text>`);
+      if (held && held.free) g += stone(held.t, held.x, held.y, lv3);
+      svg.innerHTML = g;
+      $('doorMsg').textContent = lv3 < 3 ? HOW[lv3] : '三道鎖都開了！';
+
+    }
+    let turned = 0;
+    function openShelf() {
+      const box = $('case'), leaves = ['l', 'r'].map(side => { const d = document.createElement('div'); d.className = 'leaf ' + side; d.innerHTML = '<i></i><i></i><i></i>'; box.appendChild(d); return d; });
+      $('door').classList.add('opening');
+      setTimeout(() => { $('door').hidden = true; }, 500);
+      setTimeout(() => { box.classList.add('swing'); beep(90, 1.2, 'sawtooth'); }, 900);
+      setTimeout(() => { [523, 659, 784, 1046].forEach((f, k) => setTimeout(() => beep(f, 0.3, 'triangle'), k * 130)); }, 1700);
+      setTimeout(() => { leaves.forEach(d => d.remove()); box.classList.remove('swing'); }, 3600);
+    }
+    // 三個孔都對準鐵栓後，鐵栓抽出去
+    let bolt = 0;
+    function pullBolt() {
+      busy = true; draw(); $('doorMsg').textContent = '三個轉輪對好了……';
+      setTimeout(() => {
+        const t0 = performance.now(); beep(1200, 0.08, 'square'); setTimeout(() => beep(180, 0.3, 'square'), 90);
+        (function step(now) {
+          const k = Math.max(0, Math.min(1, (now - t0) / 500));
+          bolt = 330 * (1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2); draw(); $('doorMsg').textContent = '啪！鎖扣彈開了！';
+          if (k < 1) return requestAnimationFrame(step);
+          unlock();
+        })(t0);
+      }, 500);
+    }
+    function burst(y) {
+      let g = `<g class="fx" pointer-events="none"><circle class="ring" cx="170" cy="${y}" r="60"/>`;
+      for (let k = 0; k < 28; k++) {
+        const a = k / 28 * 2 * Math.PI, d = 90 + (k % 4) * 28;
+        g += `<circle class="spark" cx="170" cy="${y}" r="${3 + k % 3}" style="--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d * .7}px;fill:${['#fff6b0', '#7df0d0', '#ffb347'][k % 3]}"/>`;
+      }
+      svg.insertAdjacentHTML('beforeend', g + '</g>');
+    }
+    function unlock() {
+      busy = true;
+      const y = holeY(lv3) + H / 2;
+      lv3++; draw(); burst(y);
+      svg.classList.remove('jolt'); void svg.getBoundingClientRect(); svg.classList.add('jolt');
+      beep(110, 0.25, 'sawtooth'); [660, 880, 1100].forEach((f, k) => setTimeout(() => beep(f, 0.18, 'triangle'), 120 + k * 110));
+      if (lv3 < 3) return void setTimeout(() => { busy = false; draw(); }, 1000);
+      $('doorMsg').textContent = '三道鎖都開了！';
+      setTimeout(openShelf, 1500);
+    }
+    // 轉超過一半後，整個鎖自己轉到底再彈開
+    function finishSpin(from) {
+      busy = true;
+      const to = -45, t0 = performance.now();
+      beep(300, 0.3, 'square');
+      (function step(now) {
+        const k = Math.max(0, Math.min(1, (now - t0) / 700));
+        turned = from + (to - from) * (1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2); draw(); // 衝高再落定
+        if (k < 1) return requestAnimationFrame(step);
+        turned = 0; unlock();
+      })(t0);
+    }
+    svg.onpointerdown = e => {
+      const g = e.target.closest('g[data-i]'); if (!g || busy || held || lv3 > 2 || +g.dataset.lock !== lv3) return;
+      const t = made[lv3][g.dataset.i], [x, y] = svgPoint(svg, e), cy = holeY(lv3) + H / 2;
+      svg.setPointerCapture(e.pointerId);
+      if (!full(lv3)) {
+        const sx = t.on ? GX + t.on[0] * U : t.hx, sy = t.on ? holeY(lv3) + t.on[1] * U : t.hy;
+        t.on = null; held = { t, free: true, ox: x - sx, oy: y - sy, x: sx, y: sy };
+      } else if (lv3 === 0) held = { t, spin: 0, a0: Math.atan2(y - cy, x - GX + 4) };
+      else held = { t, x0: x, y0: y };
+      draw();
+    };
+    svg.onpointermove = e => {
+      if (!held) return;
+      const [x, y] = svgPoint(svg, e), t = held.t;
+      if (held.free) { held.x = x - held.ox; held.y = y - held.oy; }
+      else if (held.spin !== undefined) {
+        const d = (Math.atan2(y - holeY(0) - H / 2, x - GX + 4) - held.a0) * 180 / Math.PI;
+        held.spin = Math.max(-45, Math.min(0, d));
+      } else if (!t.done) {
+        const [ux, uy] = dirs(lv3)[sorted(lv3).indexOf(t)], max = lv3 === 1 ? 66 : 26;
+        const p = Math.max(0, Math.min(max, (x - held.x0) * ux + (y - held.y0) * uy));
+        t.dx = p * ux; t.dy = p * uy;
+        if (p >= max) { t.done = true; beep(440, 0.1, 'square'); }
+      }
+      draw();
+    };
+    svg.onpointerup = svg.onpointercancel = () => {
+      if (!held) return;
+      const h = held, t = h.t; held = null;
+      if (h.free) {
+        const c = Math.round((h.x - GX) / U), r = Math.round((h.y - holeY(lv3)) / U);
+        if (c >= 0 && r >= 0 && c + t.w <= 10 && r + t.h <= 4 && !made[lv3].some(o => o !== t && o.on && c < o.on[0] + o.w && c + t.w > o.on[0] && r < o.on[1] + o.h && r + t.h > o.on[1])) { t.on = [c, r]; beep(300, 0.08, 'square'); }
+      } else if (h.spin !== undefined) { if (h.spin <= -20) return finishSpin(h.spin); }
+      else if (!t.done) t.dx = t.dy = 0;
+      if (lv3 > 0 && full(lv3) && made[lv3].filter(o => o.on).every(o => o.done)) return lv3 === 2 ? pullBolt() : unlock();
+      draw();
+    };
+    addEventListener('resize', () => { if (!$('door').hidden) draw(); });
+    draw();
+    // 第二層智慧鎖：一、自己下刀再拉開；二、借一條湊整，再拿走
+    const sm = $('smartSvg'), SU = 22, SH = 6 * SU, SY = 150;
+    const bookDone = [false, false, true], logs = [['6 × 13'], ['6 × 19'], []];
+    const S = { n: 0, cut: 0, col: Array(13).fill(0), dx: [0, 0], done: [false, false], strip: 'build', parts: [], moves: 0, drag: null, sx: 0, sy: 0, out: 0, busy: false, fall: 0, log: logs[0] };
+    let sg = null; // 正在拖的東西
+    const AX = 260 - 13 * SU / 2, BX = 260 - 20 * SU / 2;
+    const LIFT = 28;
+    // 連續 10 排一個方向＋連續 3 排反方向（上下、左右都不限），回傳左群排數
+    const grouped = () => [10, 3].find(a => { const d = S.col[0]; return d !== 0 && S.col.every((v, i) => v === (i < a ? d : -d)); }) || 0;
+    const column = (i, lit) => { const d = S.col[i], x = AX + i * SU, y = SY + d * LIFT; let g = `<rect x="${x - 1}" y="${y - 9}" width="${SU}" height="${SH + 16}" fill="${lit ? '#7df0d0' : '#c49a58'}" stroke="#12070a"/>`; for (let j = 0; j < 6; j++) g += `<rect x="${x}" y="${y + j * SU}" width="${SU - 2}" height="${SU - 2}" fill="${d > 0 ? '#e8901c' : '#3b82f6'}"/>`; return g; };
+    const tag = (x, y, t, big) => `<text x="${x}" y="${y}" class="tag${big ? ' whole' : ''}">${t}</text>`;
+    const slab = (x, y, w, fill, lit, pad = [9, 9]) => {
+      let g = `<rect x="${x - pad[0]}" y="${y - 9}" width="${w * SU + pad[0] + pad[1] - 2}" height="${SH + 16}" rx="7" fill="${lit ? '#7df0d0' : '#c49a58'}" stroke="#12070a" stroke-width="2"/>`;
+      for (let i = 0; i < w; i++) for (let j = 0; j < 6; j++) g += `<rect x="${x + i * SU}" y="${y + j * SU}" width="${SU - 2}" height="${SU - 2}" fill="${fill}"/>`;
+      return g;
+    };
+    const home = () => innerHeight > innerWidth ? [430, 340] : [440, 330]; // 借用條的停放位置
+    const opened = [false, false, false], COVER = ['#8a3b2e', '#2e5a6b', '#6b4a7a'], NAMES = ['智慧之書', '借還之書', '祕密之書'];
+    const NOTE = ['分開拿，一個也不能少。', '多拿的，記得要扣掉。', '這本書的機關還在設計中。'];
+    const book = () => innerHeight > innerWidth ? { x0: -22, x1: 420, y0: -6, y1: 474, tall: true } : { x0: -34, x1: 480, y0: -6, y1: 474, tall: false };
+    let flip = 1; // 封面寬度比例：1 闔上，0.07 翻開
+    const keyHole = B => [(B.x0 + B.x1) / 2 + 6, 292];
+    const offs = () => ({ ox: S.n === 0 ? (book().tall ? 110 : 160) : (book().tall ? 60 : 140), oy: 18 }); // 鎖跨在書的右側邊
+    function pages(B) {
+      const { x0, x1, y0, y1, tall } = B, mid = (x0 + x1) / 2, [kx, ky] = keyHole(B);
+      let g = `<rect x="${x0 + 12}" y="${y0 + 6}" width="${x1 - x0 - 6}" height="${y1 - y0}" rx="8" fill="#c9a868"/><rect x="${x0 + 10}" y="${y0 + 3}" width="${x1 - x0 - 12}" height="${y1 - y0 - 3}" rx="8" fill="#f2dca6" stroke="#8a6a2e" stroke-width="2"/>`;
+      if (flip === 1) return g;
+      g += `<text x="${kx}" y="76" class="ink head">《${NAMES[S.n]}》</text><text x="${kx}" y="136" class="ink">${NOTE[S.n]}</text>`;
+      g += `<rect x="${kx - 100}" y="${ky - 100}" width="200" height="200" rx="6" fill="#2a170b" stroke="#8a6a2e" stroke-width="10"/><path d="M${kx - 96} ${ky + 96}V${ky - 96}H${kx + 96}" fill="none" stroke="#000" stroke-width="8" opacity=".6"/>`;
+      if (!keys[S.n]) g += `<g id="theKey" transform="translate(${kx} ${ky})"><g fill="none" stroke="#ffd257" stroke-width="13"><circle cx="-42" cy="0" r="27"/><path d="M-15 0H74M52 0v30M72 0v22"/></g><rect x="-90" y="-60" width="180" height="120" fill="transparent"/></g><text x="${kx}" y="${ky + 140}" class="ink small">點一下，取出鑰匙</text>`;
+      else g += `<text x="${kx}" y="${ky + 140}" class="ink small">鑰匙拿走了</text>`;
+      return g;
+    }
+    function cover(B, inner) {
+      const { x0, x1, y0, y1 } = B, W = x1 - x0, H = y1 - y0, my = (y0 + y1) / 2, free = bookDone[S.n] && !opened[S.n];
+      let g = `<g transform="translate(${x0} 0) scale(${flip} 1) translate(${-x0} 0)"><rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="14" fill="${COVER[S.n]}" stroke="#12070a" stroke-width="4"/>`;
+      g += `<rect x="${x0}" y="${y0}" width="26" height="${H}" rx="8" fill="#000" opacity=".35"/>` + [.12, .3, .7, .88].map(t => `<rect x="${x0}" y="${y0 + H * t}" width="26" height="9" fill="#d8b25a"/>`).join('');
+      g += `<rect x="${x0 + 32}" y="${y0 + 8}" width="${W - 40}" height="${H - 16}" rx="8" fill="none" stroke="#d8b25a" stroke-width="3"/>`;
+      g += `<path d="M${x1} ${y0 + 56}V${y0 + 12}Q${x1} ${y0} ${x1 - 12} ${y0}H${x1 - 56}Z M${x1} ${y1 - 56}V${y1 - 12}Q${x1} ${y1} ${x1 - 12} ${y1}H${x1 - 56}Z" fill="#d8b25a" stroke="#6b4d16" stroke-width="2"/>`;
+      if (flip > .45) g += inner; // 翻過一半就只看到皮面
+      // 側邊中間的書扣
+      const out = bookDone[S.n] ? 14 : 0;
+      if (!opened[S.n] && (S.n === 2 || bookDone[S.n])) g += `<g class="${free ? 'free' : ''}"><rect x="${x1 - 14 + out}" y="${my - 36}" width="36" height="72" rx="8" fill="#3b2110" stroke="#12070a" stroke-width="3"/><rect x="${x1 - 12 + out}" y="${my - 24}" width="26" height="48" rx="6" fill="#e8c56a" stroke="#6b4d16" stroke-width="3"/>`
+        + (bookDone[S.n] ? `<text x="${x1 + 1 + out}" y="${my + 9}" class="pull">⇦</text>` : `<circle cx="${x1 + 1}" cy="${my - 4}" r="6" fill="#2a170b"/><path d="M${x1 - 2} ${my}h6l3 14h-12z" fill="#2a170b"/>`) + '</g>';
+      return g + '</g>';
+    }
+    function drawSmart() {
+      const tall = innerHeight > innerWidth, B = book(), { ox, oy } = offs();
+      sm.setAttribute('viewBox', tall ? '-32 -12 604 824' : '-40 -12 920 492');
+      const cx = (B.x0 + B.x1) / 2 + 10, f = bookDone[S.n] ? 1 : S.fall, mid = SY + SH / 2;
+      const strap = (x, w) => w > 0 ? `<rect x="${x}" y="${mid - 30}" width="${w}" height="60" rx="6" fill="#3b2110" stroke="#12070a" stroke-width="3"/><path d="M${x + 6} ${mid - 21}H${x + w - 6}M${x + 6} ${mid + 21}H${x + w - 6}" stroke="#d8b25a" stroke-width="2" stroke-dasharray="7 6"/>` : '';
+      const left = B.x0 + 24 - ox;
+      let top = `<text x="${cx}" y="46" class="title">${NAMES[S.n]}</text>`, on = '', off = '';
+      const say1 = (t, y = 430, c = 'hint') => top += `<text x="${cx}" y="${y}" class="${c}">${t}</text>`;
+      if (S.n === 0) {
+        const a = S.cut, b = 13 - a, open = S.done[0] && S.done[1];
+        const up = S.col.filter(v => v < 0).length, down = S.col.filter(v => v > 0).length;
+        say1(`高 6、寬 ${a ? `${a} ｜ ${b}` : 13}`, 92, 'dim');
+        if (!a) {
+          on = strap(left, AX - left) + strap(AX + 13 * SU - 6, 40);
+          for (let i = 0; i < 13; i++) on += column(i);
+          if (!up && !down) on += tag(260, mid + 8, '6×13', true);
+          say1('側邊的鎖：每一排都能往上或往下拉', 408); say1('分成好算的兩群', 434); say1(`向上 ${up} 排　向下 ${down} 排`, 462, 'dim');
+        } else {
+          const half = k => { const [from, to] = k ? [a, 13] : [0, a]; let h = ''; for (let i = from; i < to; i++) h += column(i, S.done[k]); return h; };
+          const m = [AX + a * SU / 2 + S.dx[0], AX + (a + b / 2) * SU + S.dx[1]], lift = [S.col[0] * LIFT, S.col[12] * LIFT];
+          const word = (k, t) => `<g>${tag(m[k], mid + 8 + lift[k], t, true)}</g>`;
+          on = strap(left, AX + S.dx[0] - left) + `<g data-k="0">${strap(0, 0)}<g transform="translate(${S.dx[0]} 0)">${half(0)}</g>${open ? word(0, `6×${a}`) : ''}</g>`;
+          off = `<g transform="translate(${-6 * f} ${165 * f}) rotate(${28 * f} ${m[1]} ${mid})">${strap(AX + 13 * SU + S.dx[1] - 6, 40)}<g data-k="1" transform="translate(${S.dx[1]} 0)">${half(1)}</g>${open ? word(1, `6×${b}`) : ''}</g>`;
+          if (open) { if (!f) off += `<text x="${AX + a * SU}" y="${mid + 14}" class="plus">＋</text>`; }
+          else {
+            off += tag(260, mid + 8, `6×(${a}＋${b})`, true) + [0, 1].map(k => S.done[k] ? '' : `<text x="${m[k]}" y="${SY + 26 + lift[k]}" class="arr">${k ? '⇨' : '⇦'}</text>`).join('');
+            say1('對上了！把鎖往左右拉開');
+          }
+        }
+      } else if (S.n === 1) {
+        const hole = 110, tray = 270, w = S.parts.length, done = S.strip === 'out';
+        say1('鎖孔寬 19', 82, 'dim');
+        if (!done) say1(`鎖只能動 3 次　${'●'.repeat(3 - S.moves)}${'○'.repeat(S.moves)}`, 108, 'dim');
+        const piece = (x, y, n, fill) => { let h = ''; for (let i = 0; i < n; i++) for (let j = 0; j < 6; j++) h += `<rect x="${x + i * SU}" y="${y + j * SU}" width="${SU - 2}" height="${SU - 2}" fill="${fill}"/>`; return h; };
+        on = strap(left, BX - 8 - left);
+        let lock = strap(BX + 19 * SU, 36) + `<rect x="${BX - 8}" y="${hole - 9}" width="${19 * SU + 14}" height="${SH + 16}" rx="7" fill="#c49a58" stroke="#12070a" stroke-width="3"/><rect x="${BX - 1}" y="${hole - 1}" width="${19 * SU}" height="${SH}" fill="#14080b"/>`;
+        S.parts.forEach((c, i) => { const over = i > 18; lock += `<g class="${over ? 'over' : ''}">${piece(BX + i * SU, hole + (over && i === w - 1 ? S.out : 0), 1, done ? '#7df0d0' : over ? '#d9472b' : c)}</g>`; });
+        if (w) lock += tag(BX + Math.min(w, 19) * SU / 2, hole + SH / 2 + 8, `6×${w}`, true);
+        if (done) { if (!f) say1('剛剛好！', 380); }
+        else {
+          if (w > 19) lock += `<text x="${BX + (w - .5) * SU}" y="${hole + SH + 34 + S.out}" class="arr">⇩</text>`;
+          say1(w > 19 ? '凸出去了！紅色那一排可以往下拉掉' : '把材料拖進鎖孔，拼成剛好的寬度', 446);
+          lock += piece(BX, tray, 10, '#3b82f6') + tag(BX + 5 * SU, tray + SH / 2 + 8, '6×10', true) + piece(BX + 13 * SU, tray, 1, '#e8901c') + tag(BX + 13.5 * SU, tray + SH / 2 + 8, '6×1');
+          if (S.drag) lock += `<g opacity=".85" pointer-events="none">${piece(S.drag.x - S.drag.kind * SU / 2, S.drag.y - SH / 2, S.drag.kind, S.drag.kind > 1 ? '#3b82f6' : '#e8901c')}</g>`;
+        }
+        if (f) off = `<g opacity="${1 - f}" transform="translate(${150 * f} ${50 * f}) rotate(${16 * f} ${BX + 209} 176)">${lock}</g>`; else on += lock;
+      } else { say1('這本書的機關還在設計中', 200, 'dim'); say1('拉開側邊的書扣看看', 246); }
+      const at = t => `<g transform="translate(${ox} ${oy})">${t}</g>`;
+      let g = pages(B) + cover(B, at(on) + (f === 1 ? '' : top));
+      if (flip === 1 && f === 1) g += top;
+      if (flip === 1 && !opened[S.n]) g += at(off);
+      const rx = tall ? 20 : 650, ry = tall ? 510 : 20;
+      if (S.n < 2) {
+        g += `<rect x="${rx - 10}" y="${ry - 12}" width="${tall ? 500 : 232}" height="${tall ? 290 : 440}" rx="6" fill="#f2dca6" stroke="#8a6a2e" stroke-width="4"/>`;
+        let y = ry + 22;
+        S.log.forEach(t => { if (!t.startsWith('＝')) y += y > ry + 22 ? 14 : 0; g += `<text x="${rx + (t.startsWith('＝') ? 14 : 2)}" y="${y}" class="log">${t}</text>`; y += tall ? 32 : 38; });
+      }
+      sm.innerHTML = g;
+    }
+    function spark(x, y) {
+      let g = `<g class="fx" pointer-events="none"><circle class="ring" cx="${x}" cy="${y}" r="60"/>`;
+      for (let k = 0; k < 24; k++) { const a = k / 24 * 2 * Math.PI, d = 100 + (k % 4) * 26; g += `<circle class="spark" cx="${x}" cy="${y}" r="${3 + k % 3}" style="--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d * .7}px;fill:${['#fff6b0', '#7df0d0', '#ffb347'][k % 3]}"/>`; }
+      sm.insertAdjacentHTML('beforeend', g + '</g>');
+      beep(110, 0.25, 'sawtooth'); [660, 880, 1100].forEach((f, k) => setTimeout(() => beep(f, 0.18, 'triangle'), 120 + k * 110));
+    }
+    function pulled() {
+      const a = S.cut, b = 13 - a; S.busy = true;
+      S.log.push(`＝ 6 × ${a} ＋ 6 × ${b}`);
+      S.log.push(`＝ ${6 * a} ＋ ${6 * b} ＝ 78`); drawSmart(); spark(260 + offs().ox, SY + SH / 2 + offs().oy);
+      $('smartMsg').textContent = '鎖解開了！';
+      setTimeout(() => unlatch(0), 1800);
+    }
+    function unlatch(n) { // 鎖掉開
+      beep(150, 0.25, 'square'); setTimeout(() => beep(1200, 0.08, 'square'), 180);
+      const step = () => {
+        S.fall = Math.min(1, S.fall + .05); drawSmart();
+        if (S.fall < 1) return requestAnimationFrame(step);
+        S.fall = 0; S.busy = false; bookDone[n] = true; drawSmart();
+        $('smartMsg').textContent = '鎖打開了！抓住右側的書扣，往左把封面翻開。';
       };
-      $('oldBooks').appendChild(b);
-    });
+      step();
+    }
+    function returned() {
+      S.busy = true; S.strip = 'out'; S.log.push('＝ 6 × (20 − 1)', '＝ 6 × 20 − 6 × 1', '＝ 120 − 6 ＝ 114');
+      drawSmart(); spark(260 + offs().ox, 176 + offs().oy); $('smartMsg').textContent = '鎖解開了！';
+      setTimeout(() => unlatch(1), 2600);
+    }
+    function spend() { // 用掉一次機會
+      S.moves++; drawSmart();
+      if (S.parts.length === 19) return returned();
+      if (S.moves < 3) return;
+      S.busy = true; beep(160, 0.3, 'sawtooth'); $('smartMsg').textContent = `寬是 ${S.parts.length}，不是 19。鎖彈回原狀了！`;
+      setTimeout(() => { S.parts = []; S.moves = 0; S.busy = false; $('smartMsg').textContent = '有沒有更省步數的拼法？'; drawSmart(); }, 1800);
+    }
+    function swing(to) { // 翻到定位
+      S.busy = true;
+      const step = () => {
+        flip += (to - flip) * .28;
+        if (Math.abs(to - flip) < .01) { flip = to; S.busy = false; if (to < 1) opened[S.n] = true; return drawSmart(); }
+        drawSmart(); requestAnimationFrame(step);
+      };
+      step();
+    }
+    sm.onpointerdown = e => {
+      if (S.busy || sg) return;
+      let [x, y] = svgPoint(sm, e);
+      if (opened[S.n]) {
+        const [kx, ky] = keyHole(book());
+        if (!keys[S.n] && Math.abs(x - kx) < 110 && Math.abs(y - ky) < 110) {
+          keys[S.n] = true; beep(990, 0.25, 'triangle'); renderCase(); drawSmart();
+          $('smartMsg').textContent = `拿到《${NAMES[S.n]}》的鑰匙！`; say($('smartMsg').textContent);
+        }
+        return;
+      }
+      if (bookDone[S.n]) {
+        const B = book();
+        if (x < B.x1 - 110 || Math.abs(y - (B.y0 + B.y1) / 2) > 90) return;
+        sg = { what: 'open' }; sm.setPointerCapture(e.pointerId); return;
+      }
+      x -= offs().ox; y -= offs().oy;
+      if (S.n === 0) {
+        if (!S.cut) {
+          if (x < AX - 8 || x > AX + 13 * SU + 8 || y < SY - 50 || y > SY + SH + 50) return;
+          sg = { what: 'col', y, last: Math.max(0, Math.min(12, Math.floor((x - AX) / SU))) };
+        } else { const p = e.target.closest('g[data-k]'); if (!p || S.done[+p.dataset.k]) return; sg = { what: 'half', k: +p.dataset.k, x }; }
+      } else if (S.n === 1 && S.strip === 'build') {
+        const w = S.parts.length;
+        if (w > 19 && y > 90 && y < 300 && x > BX + 19 * SU - 24 && x < BX + w * SU + 30) sg = { what: 'cut', y };
+        else if (y > 250 && y < 420 && x > BX - 10 && x < BX + 10 * SU + 10) sg = { what: 'piece', kind: 10, y };
+        else if (y > 250 && y < 420 && x > BX + 11 * SU && x < BX + 16 * SU) sg = { what: 'piece', kind: 1, y };
+        else return;
+      } else return;
+      sm.setPointerCapture(e.pointerId); $('smartMsg').textContent = ''; drawSmart();
+    };
+    sm.onpointermove = e => {
+      if (!sg) return;
+      let [x, y] = svgPoint(sm, e);
+      if (sg.what !== 'open') { x -= offs().ox; y -= offs().oy; }
+      if (sg.what === 'open') { const B = book(); flip = Math.max(.07, Math.min(1, (x - B.x0) / (B.x1 - B.x0))); }
+      else if (sg.what === 'col') { // 按住往上或往下，再橫向滑過就能一次撥很多排
+        if (Math.abs(y - sg.y) < 14) return;
+        const d = y < sg.y ? -1 : 1, c = Math.max(0, Math.min(12, Math.floor((x - AX) / SU)));
+        for (let i = Math.min(c, sg.last); i <= Math.max(c, sg.last); i++) if (S.col[i] !== d) { S.col[i] = d; beep(d < 0 ? 620 : 380, 0.03, 'square'); }
+        sg.last = c;
+      } else if (sg.what === 'half') {
+        const k = sg.k, d = Math.max(0, Math.min(46, (x - sg.x) * (k ? 1 : -1)));
+        S.dx[k] = k ? d : -d;
+        if (d >= 46) { S.done[k] = true; sg = null; beep(440, 0.1, 'square'); if (S.done[0] && S.done[1]) return pulled(); }
+      } else if (sg.what === 'cut') {
+        S.out = Math.max(0, Math.min(40, y - sg.y));
+        if (S.out >= 40) { sg = null; S.out = 0; S.parts.pop(); beep(300, 0.1, 'square'); return spend(); }
+      } else S.drag = { kind: sg.kind, x, y };
+      drawSmart();
+    };
+    sm.onpointerup = sm.onpointercancel = () => {
+      if (!sg) return;
+      const h = sg; sg = null;
+      if (h.what === 'open') { const go = flip < .6; if (go) { beep(300, 0.3, 'triangle'); $('smartMsg').textContent = ''; } return swing(go ? .07 : 1); }
+      if (h.what === 'col') {
+        const a = grouped();
+        if (a) { S.cut = a; S.log = ['6 × 13', `＝ 6 × (${a} ＋ ${13 - a})`]; beep(880, 0.2, 'triangle'); }
+        else if (S.col.every(v => v)) $('smartMsg').textContent = '鎖沒有反應。兩群要各自連在一起，想想哪個數最好算。';
+      }
+      if (h.what === 'half' && !S.done[h.k]) S.dx[h.k] = 0;
+      if (h.what === 'cut') S.out = 0;
+      if (h.what === 'piece') {
+        const d = S.drag; S.drag = null;
+        if (d && d.y < 250) { for (let i = 0; i < h.kind; i++) S.parts.push(h.kind > 1 ? (S.parts.length - i ? '#2563c9' : '#3b82f6') : '#e8901c'); beep(520, 0.08, 'square'); return spend(); }
+      }
+      drawSmart();
+    };
+    function openSmart(n) {
+      if (S.busy) return;
+      logs[S.n] = S.log; S.n = n; S.log = logs[n]; flip = opened[n] ? .07 : 1; $('smartMsg').textContent = bookDone[n] && !opened[n] ? '抓住右側的書扣，往左把封面翻開。' : ''; drawSmart(); $('smart').hidden = false;
+    }
+    $('smartClose').onclick = () => { $('smart').hidden = true; };
+    addEventListener('resize', () => { if (!$('smart').hidden) drawSmart(); });
+    const keys = [false, false, false], BOOKS = [['智慧之書', '#8a3b2e'], ['借還之書', '#2e5a6b'], ['祕密之書', '#6b4a7a']];
+    const say = t => $('shelfMsg').textContent = t;
+    let drawerOpen = false;
+    const KEY = c => `<svg viewBox="0 0 60 26"><g fill="none" stroke="${c}" stroke-width="5"><circle cx="13" cy="13" r="9"/><path d="M22 13h34M45 13v10M54 13v8"/></g></svg>`;
+    const tier1 = document.createElement('div'); tier1.className = 'tier tomes';
+    const tier2 = document.createElement('div'); tier2.className = 'tier colors';
+    const drawer = document.createElement('button'); drawer.type = 'button'; drawer.className = 'drawer';
+    const oldShelf = $('colorShelf').parentElement, oldRow = $('shelfBtn').parentElement;
+    tier2.append($('colorShelf'), $('shelfBtn')); oldShelf.remove(); oldRow.remove();
+    $('case').append(tier1, tier2, drawer);
+    function renderCase() {
+      const n = keys.filter(Boolean).length;
+      tier1.innerHTML = '';
+      BOOKS.forEach(([name, color], i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'tome' + (keys[i] ? ' open' : '');
+        b.style.background = color;
+        b.innerHTML = `<span>${name}</span><i></i><em>${keys[i] ? KEY('#ffd257') : ''}</em>`;
+        if (opened[i]) b.classList.add('loose');
+        b.onclick = () => openTome(i);
+        tier1.append(b);
+      });
+      drawer.innerHTML = drawerOpen ? '暗格打開了' : `暗格　<span class="holes">${keys.map(k => KEY(k ? '#ffd257' : '#2a170b')).join('')}</span>`;
+      $('nextHint').textContent = drawerOpen ? '紙條到手了！把彩色魔法書排好。' : n === 3 ? '三把鑰匙到齊了，打開暗格！' : `三本上鎖的書裡各藏一把鑰匙。已找到 ${n}／3 把。`;
+    }
+    drawer.onclick = () => {
+      if (drawerOpen) return;
+      if (!keys.every(Boolean)) { beep(160, 0.2, 'sawtooth'); return say('暗格上有三個鑰匙孔。'); }
+      drawerOpen = true; [523, 659, 784].forEach((f, i) => setTimeout(() => beep(f, 0.2, 'triangle'), i * 130));
+      $('clues').innerHTML = [2, 0, 3, 1].map(i => `<li>📜 ${CLUES[i]}</li>`).join(''); $('clueCount').textContent = 4;
+      say('暗格裡有四張紙條！'); renderCase();
+    };
+    const openTome = openSmart;
+    renderCase();
     let books = [B, D, A, C], pick = -1; // 起始順序一定不是答案
     function renderBooks() {
       $('colorShelf').innerHTML = '';
@@ -1408,9 +1999,9 @@ function drawClock() {
     function setChest(open) {
       chestReady = open;
       const b = hub.querySelector('[data-i="1"]');
-      b.classList.toggle('locked', !open); hubNote(1, open ? '可以打開了！' : '需要密碼');
+      b.classList.toggle('locked', !open); hubNote(1, open ? '可以打開了！' : '點我輸入密碼');
       if (!open) { $('chest').classList.remove('open'); $('treasure').hidden = true; $('openChest').hidden = false; if (!$('chestRoom').hidden) toHub(); }
-      else $('hubMsg').textContent = '遠處傳來「喀」的一聲，寶箱的鎖鬆開了！';
+      else { $('lock-panel').classList.remove('open'); toHub(); hub.hidden = true; $('chestRoom').hidden = false; }
     }
     $('openChest').onclick = () => {
       if (!chestReady) return;
@@ -1425,6 +2016,51 @@ function drawClock() {
 // iOS Safari 會忽略 user-scalable=no，需另外擋掉縮放手勢
 ['gesturestart','gesturechange','gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
 document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+</script>
+<script>
+(() => {
+  const ids = ['hub', 'puzzle-area', 'chestRoom', 'shelfRoom', 'clockRoom', 'artRoom', 'potionRoom', 'lock-panel'];
+  // 書架：紙條和彩色書並排
+  const row = document.createElement('div'); row.className = 'shelfRow';
+  const clues = document.getElementById('clues').parentElement, color = document.getElementById('colorShelf').parentElement;
+  clues.before(row); row.append(clues);
+  // 神祕畫像：拆開外框，畫布才能獨佔一欄
+  const studio = document.querySelector('#artRoom .studio'); studio.replaceWith(...studio.children);
+  const boxes = ids.map(id => {
+    const room = document.getElementById(id), fit = document.createElement('div'); fit.className = 'fit';
+    [...room.children].filter(c => !c.classList.contains('win')).forEach(c => fit.append(c));
+    room.prepend(fit);
+    // 橫向螢幕分左右兩欄：[左欄起點, 右欄起點]
+    const split = { 'puzzle-area': [1, 3], shelfRoom: [1, 3], clockRoom: [1, 3], potionRoom: [1, 3] }[id];
+    if (split) {
+      const kids = [...fit.children], cols = document.createElement('div'); cols.className = 'cols';
+      [['colA', kids.slice(split[0], split[1])], ['colB', kids.slice(split[1])]].forEach(([n, list]) => { const c = document.createElement('div'); c.className = 'col ' + n; c.append(...list); cols.append(c); });
+      fit.append(cols);
+    }
+    return [room, fit];
+  });
+  const panel = document.getElementById('lock-panel'), close = document.createElement('button');
+  close.type = 'button'; close.id = 'lockClose'; close.textContent = '回大廳';
+  boxes[boxes.length - 1][1].append(close);
+  close.onclick = () => panel.classList.remove('open');
+  function fitAll() {
+    boxes.forEach(([room, fit]) => {
+      if (!room.clientHeight) return;
+      const cs = getComputedStyle(room), avail = room.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      let z = room.id === 'lock-panel' ? 1 : 1.35;
+      for (let i = 0; i < 14; i++) {
+        fit.style.zoom = z;
+        const need = fit.getBoundingClientRect().height;
+        if (need <= avail + .5) break;
+        z *= Math.max(.9, avail / need) * .997;
+      }
+    });
+  }
+  let queued = false;
+  function later() { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; fitAll(); }); }
+  new MutationObserver(later).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+  addEventListener('resize', later); addEventListener('load', later); document.fonts.ready.then(later); later();
+})();
 </script>
 </body>
 </html>
