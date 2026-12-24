@@ -795,7 +795,9 @@ body{position:fixed!important;inset:0}
 #smartSvg .log{fill:#43260f}#smartSvg .ink{font:800 24px serif;fill:#43260f;text-anchor:middle}#smartSvg .ink.head{font-size:36px}#smartSvg .ink.small{font-size:20px}
 #smartSvg .pull{font:800 26px sans-serif;fill:#3b2110;text-anchor:middle}#smartSvg .free{animation:tug 1s infinite;cursor:grab}@keyframes tug{50%{transform:translateX(-8px)}}#theKey{cursor:pointer}
 #smartSvg .over{animation:blink .6s infinite}@keyframes blink{50%{opacity:.45}}
+#smartSvg .carve{font:900 20px serif;fill:#3b2405;text-anchor:middle;letter-spacing:1px}
 </style>
+<style>#smart{background:repeating-linear-gradient(91deg,rgba(0,0,0,.13) 0 2px,transparent 2px 27px),repeating-linear-gradient(0deg,transparent 0 156px,rgba(0,0,0,.34) 156px 159px),linear-gradient(120deg,#6e4829,#4a2e1a)!important}</style>
 </head>
 <body>
   <div class="layout">
@@ -1338,7 +1340,7 @@ body{position:fixed!important;inset:0}
 const NOTES = [
       '紙條一：<br>停擺的古老鐘，<br>鐘下繫有一鈴。<br>天時地利人和，<br>以鈴聲喚醒鐘。',
       '紙條二：<br>我和你總是在繞圓，<br>我走你也走，<br>一大步三十小步，<br>我走一大步你踏十二大步。',
-      '紙條三：<br>我們肩並肩一起前行，<br>每一次走你都回到原地。<br>第一次，我離開你四分之一，<br>第二次，我又走了二分之一，<br>我捨不得，回頭走了60小步。<br>我選擇停在這裡，最美的距離。'
+      '紙條三：<br>我們肩並肩一起前行，<br>每一次走你都回到原地。<br>第一次，我離開你四分之一，<br>第二次，我又走了二分之一，<br>我捨不得，回頭走了六分之一。<br>我選擇停在這裡，最美的距離。'
     ];
 function drawClock() {
       const hDeg = hour * 30;
@@ -1720,8 +1722,8 @@ function drawClock() {
     draw();
     // 第二層智慧鎖：一、自己下刀再拉開；二、借一條湊整，再拿走
     const sm = $('smartSvg'), SU = 22, SH = 6 * SU, SY = 150;
-    const bookDone = [false, false, true], logs = [['6 × 13'], ['6 × 19'], []];
-    const S = { n: 0, cut: 0, col: Array(13).fill(0), dx: [0, 0], done: [false, false], strip: 'build', parts: [], moves: 0, drag: null, sx: 0, sy: 0, out: 0, busy: false, fall: 0, log: logs[0] };
+    const bookDone = [false, false, true], logs = [['6 × 13'], ['6 × 198'], []];
+    const S = { n: 0, cut: 0, col: Array(13).fill(0), dx: [0, 0], done: [false, false], step: 'dial', cross: [false, false, false, false, false, false, false], target: [1188, 1182, 1176, 1170, 1164][Math.floor(Math.random() * 5)], spin: null, peek: false, sx: 0, sy: 0, out: 0, busy: false, fall: 0, log: logs[0] };
     let sg = null; // 正在拖的東西
     const AX = 260 - 13 * SU / 2, BX = 260 - 20 * SU / 2;
     const LIFT = 28;
@@ -1736,14 +1738,14 @@ function drawClock() {
     };
     const home = () => innerHeight > innerWidth ? [430, 340] : [440, 330]; // 借用條的停放位置
     const opened = [false, false, false], COVER = ['#8a3b2e', '#2e5a6b', '#6b4a7a'], NAMES = ['智慧之書', '借還之書', '祕密之書'];
-    const NOTE = ['分開拿，一個也不能少。', '多拿的，記得要扣掉。', '這本書的機關還在設計中。'];
+    const NOTE = ['分開拿，一個也不能少。', '打叉的，記得要扣掉。', '這本書的機關還在設計中。'];
     const book = () => innerHeight > innerWidth ? { x0: -22, x1: 420, y0: -6, y1: 474, tall: true } : { x0: -34, x1: 480, y0: -6, y1: 474, tall: false };
     let flip = 1; // 封面寬度比例：1 闔上，0.07 翻開
     const keyHole = B => [(B.x0 + B.x1) / 2 + 6, 292];
-    const offs = () => ({ ox: S.n === 0 ? (book().tall ? 110 : 160) : (book().tall ? 60 : 140), oy: 18 }); // 鎖跨在書的右側邊
+    const offs = () => S.n === 1 ? { ox: 0, oy: 0 } : ({ ox: S.n === 0 ? (book().tall ? 110 : 160) : (book().tall ? 60 : 140), oy: 18 }); // 鎖跨在書的右側邊
     function pages(B) {
       const { x0, x1, y0, y1, tall } = B, mid = (x0 + x1) / 2, [kx, ky] = keyHole(B);
-      let g = `<rect x="${x0 + 12}" y="${y0 + 6}" width="${x1 - x0 - 6}" height="${y1 - y0}" rx="8" fill="#c9a868"/><rect x="${x0 + 10}" y="${y0 + 3}" width="${x1 - x0 - 12}" height="${y1 - y0 - 3}" rx="8" fill="#f2dca6" stroke="#8a6a2e" stroke-width="2"/>`;
+      let g = `<rect x="${x0 + 22}" y="${y0 + 14}" width="${x1 - x0 - 6}" height="${y1 - y0 + 4}" rx="14" fill="#000" opacity=".38"/><rect x="${x0 + 12}" y="${y0 + 6}" width="${x1 - x0 - 6}" height="${y1 - y0}" rx="8" fill="#c9a868"/><rect x="${x0 + 10}" y="${y0 + 3}" width="${x1 - x0 - 12}" height="${y1 - y0 - 3}" rx="8" fill="#f2dca6" stroke="#8a6a2e" stroke-width="2"/>`;
       if (flip === 1) return g;
       g += `<text x="${kx}" y="76" class="ink head">《${NAMES[S.n]}》</text><text x="${kx}" y="136" class="ink">${NOTE[S.n]}</text>`;
       g += `<rect x="${kx - 100}" y="${ky - 100}" width="200" height="200" rx="6" fill="#2a170b" stroke="#8a6a2e" stroke-width="10"/><path d="M${kx - 96} ${ky + 96}V${ky - 96}H${kx + 96}" fill="none" stroke="#000" stroke-width="8" opacity=".6"/>`;
@@ -1760,10 +1762,74 @@ function drawClock() {
       if (flip > .45) g += inner; // 翻過一半就只看到皮面
       // 側邊中間的書扣
       const out = bookDone[S.n] ? 14 : 0;
-      if (!opened[S.n] && (S.n === 2 || bookDone[S.n])) g += `<g class="${free ? 'free' : ''}"><rect x="${x1 - 14 + out}" y="${my - 36}" width="36" height="72" rx="8" fill="#3b2110" stroke="#12070a" stroke-width="3"/><rect x="${x1 - 12 + out}" y="${my - 24}" width="26" height="48" rx="6" fill="#e8c56a" stroke="#6b4d16" stroke-width="3"/>`
+      if (!opened[S.n] && (S.n === 2 || (S.n === 0 && bookDone[0]))) g += `<g class="${free ? 'free' : ''}"><rect x="${x1 - 14 + out}" y="${my - 36}" width="36" height="72" rx="8" fill="#3b2110" stroke="#12070a" stroke-width="3"/><rect x="${x1 - 12 + out}" y="${my - 24}" width="26" height="48" rx="6" fill="#e8c56a" stroke="#6b4d16" stroke-width="3"/>`
         + (bookDone[S.n] ? `<text x="${x1 + 1 + out}" y="${my + 9}" class="pull">⇦</text>` : `<circle cx="${x1 + 1}" cy="${my - 4}" r="6" fill="#2a170b"/><path d="M${x1 - 2} ${my}h6l3 14h-12z" fill="#2a170b"/>`) + '</g>';
       return g + '</g>';
     }
+    const HOLE = 161, WHEEL = [150, 330], NUMS = [0, 1, 5, 19, 20, 95, 99, 100];
+    // 第二本：鎖在右側，繞到書後面，只看得到 6 列 × 3 排
+    // 第二本：鎖座在右側（6 列 × 5 排），鍊子往書後面延伸；密碼輪嵌在皮帶上
+    // 三道鎖：示範(6×200)、示範(打叉一排=1194)、學生解(6×7)
+    const twin = tall => {
+      const u = 20, x1 = tall ? 420 : 480, a = (tall ? -22 : -34) + 24, b = x1 - 7 * u - 3; // b：皮帶右端，剛好壓住鎖孔、不蓋到格子
+      return { u, x1, top: 62, mid: 198, low: 334, b, knob: [(a + b) / 2, 456] };
+    };
+    const DEFS = `<defs><linearGradient id="deep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".96"/></linearGradient><linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e2a0"/><stop offset=".45" stop-color="#c99a45"/><stop offset=".7" stop-color="#e8c56a"/><stop offset="1" stop-color="#7a5620"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4021"/><stop offset=".5" stop-color="#4a2a14"/><stop offset="1" stop-color="#2b170a"/></linearGradient></defs>`;
+    const screw = (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="url(#brass)" stroke="#4a3310" stroke-width="1.5"/><path d="M${x - 3} ${y + 2}l6 -4" stroke="#4a3310" stroke-width="1.5"/>`;
+    // 皮帶（跟著封面）：縫線、鉚釘、嵌在上面的密碼輪，末端是扣舌
+    const belt = (p, B, y, chars, hidden) => {
+      const mid = y + 3 * p.u, a = B.x0 + 24, b = p.b, c = (a + b) / 2;
+      let g = (hidden ? '' : `<rect x="${b - 8}" y="${mid - 11}" width="30" height="22" rx="7" fill="url(#brass)" stroke="#4a3310" stroke-width="2"/>`)
+        + `<rect x="${a}" y="${mid - 40}" width="${b - a}" height="80" rx="9" fill="url(#leather)" stroke="#12070a" stroke-width="3"/><path d="M${a + 8} ${mid - 34}H${b - 8}M${a + 8} ${mid + 34}H${b - 8}" stroke="#d8b25a" stroke-width="1.8" stroke-dasharray="7 5"/>`
+        + screw(a + 14, mid) + screw(b - 13, mid);
+      const w = chars.length * 44;
+      g += `<rect x="${c - w / 2 - 6}" y="${mid - 31}" width="${w + 12}" height="62" rx="9" fill="url(#brass)" stroke="#4a3310" stroke-width="2.5"/>`;
+      chars.forEach((ch, k) => {
+        const cx = c - w / 2 + 22 + k * 44;
+        const tile = v => `<rect x="${cx - 19}" y="${mid - 26}" width="38" height="52" rx="6" fill="#fff6dd" stroke="#7a5620" stroke-width="2"/><path d="M${cx - 19} ${mid - 17}h38M${cx - 19} ${mid + 17}h38" stroke="#c9a868" stroke-width="1.5"/><text x="${cx}" y="${mid + 11}" class="ink head">${v}</text>`;
+        if (typeof ch === 'string') { g += tile(ch); return; }
+        // 翻頁鐘：上半頁往下蓋，露出新數字
+        const id = `flap${y}_${k}`, half = (v, low) => `<g clip-path="url(#${id}${low ? 'b' : 't'})">${tile(v)}</g>`;
+        const top = ch.t < .5, sy = Math.max(.02, Math.abs(1 - 2 * ch.t)), shade = .45 * (1 - sy);
+        g += `<clipPath id="${id}t"><rect x="${cx - 21}" y="${mid - 28}" width="42" height="28"/></clipPath><clipPath id="${id}b"><rect x="${cx - 21}" y="${mid}" width="42" height="28"/></clipPath>`
+          + half(ch.b, false) + half(ch.a, true)
+          + `<g transform="translate(0 ${mid}) scale(1 ${sy}) translate(0 ${-mid})">${half(top ? ch.a : ch.b, !top)}<rect x="${cx - 19}" y="${top ? mid - 26 : mid}" width="38" height="26" rx="5" fill="#3a2408" opacity="${shade}"/></g>`
+          + `<path d="M${cx - 19} ${mid}h38" stroke="#5a3d12" stroke-width="2"/>`;
+      });
+      return g;
+    };
+    // 俯視桌面：格子帶貼著桌面伸進右邊的洞；pull 0→1 時整條鎖被抽下去
+    const sink = (p, y, k, cols, open, pull, cross) => {
+      const tall = p.x1 === 420, u = p.u, h = 6 * u, mid = y + h / 2, hx = tall ? 506 : 584, rx = tall ? 46 : 56, ry = h / 2 + 8;
+      const d = 26 * open + pull * (hx - p.x1 + cols * u + 50), edge = hx - rx;
+      const arc = (side, color, w) => `<path d="M${hx} ${mid - ry}A${rx} ${ry} 0 0 ${side} ${hx} ${mid + ry}" fill="none" stroke="${color}" stroke-width="${w}"/>`;
+      const dip = x => 1 - .38 * Math.max(0, Math.min(1, (x - edge) / (rx * 1.5))); // 越深看起來越小
+      let tail = '';
+      for (let a = p.x1 - 2 + d; a < hx + rx; a += u * dip(a)) {
+        const z = dip(a), w = u * z, hh = h * z;
+        tail += `<rect x="${a - .5}" y="${mid - hh / 2 - 6 * z}" width="${w + 1}" height="${hh + 12 * z}" fill="#c99a45"/><rect x="${a - .5}" y="${mid - hh / 2 - 1}" width="${w + 1}" height="${hh + 2}" fill="#10182e"/>`;
+        for (let j = 0; j < 6; j++) tail += `<rect x="${a}" y="${mid - hh / 2 + j * u * z}" width="${w - 2}" height="${u * z - 2}" rx="${4 * z}" fill="#3b82f6"/>`;
+      }
+      const cx = p.x1 - cols / 2 * u, z = dip(cx + d), ang = (k === 2 ? 3 : -3) * open * (1 - Math.min(1, pull * 4));
+      const plate = `<g transform="translate(${cx + d} ${mid}) rotate(${ang}) scale(${z}) translate(${-cx} ${-mid})">${band(p, y, cols, cross)}</g>`;
+      return `<clipPath id="sink${k}"><path d="M-100 -100H${hx}V${mid - ry}A${rx} ${ry} 0 0 1 ${hx} ${mid + ry}V900H-100Z"/></clipPath>`
+        + `<ellipse cx="${hx}" cy="${mid}" rx="${rx}" ry="${ry}" fill="#050302"/>` + arc(0, '#2a180b', 15) + arc(0, 'url(#brass)', 6)
+        + `<g clip-path="url(#sink${k})">${tail}${plate}</g><ellipse cx="${hx}" cy="${mid}" rx="${rx}" ry="${ry}" fill="url(#deep)" pointer-events="none"/>`
+        + arc(1, '#2a180b', 17) + arc(1, 'url(#brass)', 7);
+    };
+    // 鎖座（扣在封底）：黃銅框、寶石格
+    const band = (p, y, cols, cross) => { // 鎖座本體
+      const u = p.u, x = p.x1 - cols * u, h = 6 * u, mid = y + h / 2;
+      let g = `<path d="M${p.x1} ${y - 8}H${x - 10}q-8 0 -8 8V${y + h}q0 8 8 8H${p.x1}" fill="url(#brass)" stroke="#4a3310" stroke-width="3"/>`
+        + `<rect x="${x - 4}" y="${y - 4}" width="${cols * u + 4}" height="${h + 8}" fill="#10182e"/>`
+        + `<rect x="${x - 14}" y="${mid - 15}" width="7" height="30" rx="3" fill="#2b170a"/>` + screw(x - 11, y - 3) + screw(x - 11, y + h + 3);
+      for (let i = 0; i < cols; i++) for (let j = 0; j < 6; j++) {
+        const c = x + i * u, d = y + j * u, X = cross && cross[i];
+        g += `<rect x="${c}" y="${d}" width="${u - 2}" height="${u - 2}" rx="4" fill="${X && S.peek && cross === S.cross ? '#ef4444' : X ? '#64748b' : '#3b82f6'}" stroke="#1d4ed8" stroke-width="1.5"/><path d="M${c + 4} ${d + u - 9}V${d + 5}H${c + u - 9}" fill="none" stroke="#bfdbfe" stroke-width="2.5" stroke-linecap="round"/>`;
+        if (X) g += `<path d="M${c + 6} ${d + 6}l${u - 14} ${u - 14}m0 ${14 - u}l${14 - u} ${u - 14}" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`;
+      }
+      return g;
+    };
     function drawSmart() {
       const tall = innerHeight > innerWidth, B = book(), { ox, oy } = offs();
       sm.setAttribute('viewBox', tall ? '-32 -12 604 824' : '-40 -12 920 492');
@@ -1794,29 +1860,22 @@ function drawClock() {
           }
         }
       } else if (S.n === 1) {
-        const hole = 110, tray = 270, w = S.parts.length, done = S.strip === 'out';
-        say1('鎖孔寬 19', 82, 'dim');
-        if (!done) say1(`鎖只能動 3 次　${'●'.repeat(3 - S.moves)}${'○'.repeat(S.moves)}`, 108, 'dim');
-        const piece = (x, y, n, fill) => { let h = ''; for (let i = 0; i < n; i++) for (let j = 0; j < 6; j++) h += `<rect x="${x + i * SU}" y="${y + j * SU}" width="${SU - 2}" height="${SU - 2}" fill="${fill}"/>`; return h; };
-        on = strap(left, BX - 8 - left);
-        let lock = strap(BX + 19 * SU, 36) + `<rect x="${BX - 8}" y="${hole - 9}" width="${19 * SU + 14}" height="${SH + 16}" rx="7" fill="#c49a58" stroke="#12070a" stroke-width="3"/><rect x="${BX - 1}" y="${hole - 1}" width="${19 * SU}" height="${SH}" fill="#14080b"/>`;
-        S.parts.forEach((c, i) => { const over = i > 18; lock += `<g class="${over ? 'over' : ''}">${piece(BX + i * SU, hole + (over && i === w - 1 ? S.out : 0), 1, done ? '#7df0d0' : over ? '#d9472b' : c)}</g>`; });
-        if (w) lock += tag(BX + Math.min(w, 19) * SU / 2, hole + SH / 2 + 8, `6×${w}`, true);
-        if (done) { if (!f) say1('剛剛好！', 380); }
-        else {
-          if (w > 19) lock += `<text x="${BX + (w - .5) * SU}" y="${hole + SH + 34 + S.out}" class="arr">⇩</text>`;
-          say1(w > 19 ? '凸出去了！紅色那一排可以往下拉掉' : '把材料拖進鎖孔，拼成剛好的寬度', 446);
-          lock += piece(BX, tray, 10, '#3b82f6') + tag(BX + 5 * SU, tray + SH / 2 + 8, '6×10', true) + piece(BX + 13 * SU, tray, 1, '#e8901c') + tag(BX + 13.5 * SU, tray + SH / 2 + 8, '6×1');
-          if (S.drag) lock += `<g opacity=".85" pointer-events="none">${piece(S.drag.x - S.drag.kind * SU / 2, S.drag.y - SH / 2, S.drag.kind, S.drag.kind > 1 ? '#3b82f6' : '#e8901c')}</g>`;
-        }
-        if (f) off = `<g opacity="${1 - f}" transform="translate(${150 * f} ${50 * f}) rotate(${16 * f} ${BX + 209} 176)">${lock}</g>`; else on += lock;
+        const p = twin(tall), code = () => S.spin || [...String(S.target)];
+        on = belt(p, B, p.top, ['6', '×', '2', '0', '0']) + belt(p, B, p.mid, ['1', '1', '9', '4']) + belt(p, B, p.low, code());
+        const open = Math.min(1, f / .2), pull = Math.pow(Math.max(0, f - .2) / .8, 2);
+        off = DEFS + sink(p, p.top, 0, 4, 1, pull, null) + sink(p, p.mid, 1, 4, 1, pull, [true, false, false, false]) + sink(p, p.low, 2, 7, open, pull, S.cross) // 上面兩道早就打開了
+          + (pull < 1 && flip === 1 ? belt(p, B, p.low, code(), open < .5) : ''); // 鎖住時皮帶壓在鎖座上
+        if (!bookDone[1]) on += `<g opacity="${1 - f}">`
+          + `<rect x="${p.knob[0] - 62}" y="${p.knob[1] - 18}" width="124" height="36" rx="10" fill="#8a3b2e" stroke="#ffd257" stroke-width="3"/>` + tag(p.knob[0], p.knob[1] + 8, '開鎖') + '</g>';
+        else if (!opened[1] && flip === 1) on += `<g class="free"><text x="${p.knob[0]}" y="${p.knob[1] + 8}" class="hint">⇦ 翻開</text></g>`;
       } else { say1('這本書的機關還在設計中', 200, 'dim'); say1('拉開側邊的書扣看看', 246); }
       const at = t => `<g transform="translate(${ox} ${oy})">${t}</g>`;
       let g = pages(B) + cover(B, at(on) + (f === 1 ? '' : top));
       if (flip === 1 && f === 1) g += top;
-      if (flip === 1 && !opened[S.n]) g += at(off);
+      if (S.n === 1 || (flip === 1 && !opened[S.n])) g += at(off);
       const rx = tall ? 20 : 650, ry = tall ? 510 : 20;
-      if (S.n < 2) {
+      const spell = S.n === 0 || (S.n === 1 && bookDone[1]);
+      if (spell) {
         g += `<rect x="${rx - 10}" y="${ry - 12}" width="${tall ? 500 : 232}" height="${tall ? 290 : 440}" rx="6" fill="#f2dca6" stroke="#8a6a2e" stroke-width="4"/>`;
         let y = ry + 22;
         S.log.forEach(t => { if (!t.startsWith('＝')) y += y > ry + 22 ? 14 : 0; g += `<text x="${rx + (t.startsWith('＝') ? 14 : 2)}" y="${y}" class="log">${t}</text>`; y += tall ? 32 : 38; });
@@ -1839,24 +1898,52 @@ function drawClock() {
     function unlatch(n) { // 鎖掉開
       beep(150, 0.25, 'square'); setTimeout(() => beep(1200, 0.08, 'square'), 180);
       const step = () => {
-        S.fall = Math.min(1, S.fall + .05); drawSmart();
+        S.fall = Math.min(1, S.fall + (n === 1 ? .016 : .05)); drawSmart();
         if (S.fall < 1) return requestAnimationFrame(step);
         S.fall = 0; S.busy = false; bookDone[n] = true; drawSmart();
-        $('smartMsg').textContent = '鎖打開了！抓住右側的書扣，往左把封面翻開。';
+        $('smartMsg').textContent = n === 1 ? '鎖鏈沉進洞裡了！抓住封面往左翻開。' : '鎖打開了！抓住右側的書扣，往左把封面翻開。';
       };
       step();
     }
-    function returned() {
-      S.busy = true; S.strip = 'out'; S.log.push('＝ 6 × (20 − 1)', '＝ 6 × 20 − 6 × 1', '＝ 120 − 6 ＝ 114');
-      drawSmart(); spark(260 + offs().ox, 176 + offs().oy); $('smartMsg').textContent = '鎖解開了！';
-      setTimeout(() => unlatch(1), 2600);
+    const CODES = [1188, 1182, 1176, 1170, 1164]; // 1194 是第二道的示範，不再出現
+    function reroll() { // 答錯：從個位開始，一位一位翻到新的一組
+      const next = CODES.filter(c => c !== S.target)[Math.floor(Math.random() * 4)];
+      const from = [...String(S.target)], to = [...String(next)], FLIPS = 5, DUR = 150, WAIT = 220;
+      const seq = from.map((c, i) => {
+        if (i === 0) return null; // 千位固定是 1
+        const q = [c];
+        for (let n = 1; n < FLIPS; n++) q.push(String((+q[n - 1] + 1 + Math.floor(Math.random() * 8)) % 10));
+        q.push(to[i]); return q;
+      });
+      const done = [0, 0, 0, 0], t0 = performance.now();
+      const step = () => {
+        const now = performance.now() - t0;
+        let end = true;
+        S.spin = seq.map((q, i) => {
+          if (!q) return to[i];
+          const p = Math.max(0, now - (3 - i) * WAIT) / DUR, n = Math.min(FLIPS, Math.floor(p));
+          if (n > done[i]) { done[i] = n; beep(n === FLIPS ? 420 : 900, 0.025, 'square'); }
+          if (n >= FLIPS) return q[FLIPS];
+          end = false;
+          return p <= 0 ? q[0] : { a: q[n], b: q[n + 1], t: p - n };
+        });
+        if (end) { S.target = next; S.spin = null; S.busy = false; return drawSmart(); }
+        drawSmart(); requestAnimationFrame(step);
+      };
+      step();
     }
-    function spend() { // 用掉一次機會
-      S.moves++; drawSmart();
-      if (S.parts.length === 19) return returned();
-      if (S.moves < 3) return;
-      S.busy = true; beep(160, 0.3, 'sawtooth'); $('smartMsg').textContent = `寬是 ${S.parts.length}，不是 19。鎖彈回原狀了！`;
-      setTimeout(() => { S.parts = []; S.moves = 0; S.busy = false; $('smartMsg').textContent = '有沒有更省步數的拼法？'; drawSmart(); }, 1800);
+    function tryLock() {
+      const n = (1200 - S.target) / 6;
+      if (S.cross.filter(Boolean).length !== n) {
+        beep(160, 0.3, 'sawtooth'); S.peek = true; S.busy = true; drawSmart();
+        $('smartMsg').textContent = '鎖得緊緊的……密碼轉動了！';
+        return setTimeout(() => { S.peek = false; S.cross = [false, false, false, false, false, false, false]; reroll(); }, 1100);
+      }
+      S.busy = true; S.step = 'out';
+      S.log = [`6 × ${200 - n}`, `＝ 6 × (200 − ${n})`, `＝ 6 × 200 − 6 × ${n}`, `＝ 1200 − ${6 * n} ＝ ${S.target}`];
+      [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, 0.25, 'triangle'), i * 110));
+      drawSmart(); $('smartMsg').textContent = '鎖打開了！';
+      setTimeout(() => { beep(70, 1.2, 'sawtooth'); unlatch(1); }, 1100);
     }
     function swing(to) { // 翻到定位
       S.busy = true;
@@ -1880,7 +1967,7 @@ function drawClock() {
       }
       if (bookDone[S.n]) {
         const B = book();
-        if (x < B.x1 - 110 || Math.abs(y - (B.y0 + B.y1) / 2) > 90) return;
+        if (S.n === 1 ? x < B.x0 || x > B.x1 + 70 : x < B.x1 - 110 || Math.abs(y - (B.y0 + B.y1) / 2) > 90) return;
         sg = { what: 'open' }; sm.setPointerCapture(e.pointerId); return;
       }
       x -= offs().ox; y -= offs().oy;
@@ -1889,12 +1976,12 @@ function drawClock() {
           if (x < AX - 8 || x > AX + 13 * SU + 8 || y < SY - 50 || y > SY + SH + 50) return;
           sg = { what: 'col', y, last: Math.max(0, Math.min(12, Math.floor((x - AX) / SU))) };
         } else { const p = e.target.closest('g[data-k]'); if (!p || S.done[+p.dataset.k]) return; sg = { what: 'half', k: +p.dataset.k, x }; }
-      } else if (S.n === 1 && S.strip === 'build') {
-        const w = S.parts.length;
-        if (w > 19 && y > 90 && y < 300 && x > BX + 19 * SU - 24 && x < BX + w * SU + 30) sg = { what: 'cut', y };
-        else if (y > 250 && y < 420 && x > BX - 10 && x < BX + 10 * SU + 10) sg = { what: 'piece', kind: 10, y };
-        else if (y > 250 && y < 420 && x > BX + 11 * SU && x < BX + 16 * SU) sg = { what: 'piece', kind: 1, y };
-        else return;
+      } else if (S.n === 1 && S.step === 'dial') { // 點一下整排打叉，再點取消
+        const p = twin(book().tall), left = p.x1 - 7 * p.u;
+        if (Math.abs(x - p.knob[0]) < 66 && Math.abs(y - p.knob[1]) < 24) return tryLock();
+        const i = Math.floor((x - left) / p.u);
+        if (i < 0 || i > 6 || y < p.low - 6 || y > p.low + 6 * p.u + 6) return;
+        S.cross[i] = !S.cross[i]; beep(S.cross[i] ? 620 : 380, 0.05, 'square'); $('smartMsg').textContent = ''; return drawSmart();
       } else return;
       sm.setPointerCapture(e.pointerId); $('smartMsg').textContent = ''; drawSmart();
     };
@@ -1912,10 +1999,7 @@ function drawClock() {
         const k = sg.k, d = Math.max(0, Math.min(46, (x - sg.x) * (k ? 1 : -1)));
         S.dx[k] = k ? d : -d;
         if (d >= 46) { S.done[k] = true; sg = null; beep(440, 0.1, 'square'); if (S.done[0] && S.done[1]) return pulled(); }
-      } else if (sg.what === 'cut') {
-        S.out = Math.max(0, Math.min(40, y - sg.y));
-        if (S.out >= 40) { sg = null; S.out = 0; S.parts.pop(); beep(300, 0.1, 'square'); return spend(); }
-      } else S.drag = { kind: sg.kind, x, y };
+      }
       drawSmart();
     };
     sm.onpointerup = sm.onpointercancel = () => {
@@ -1928,16 +2012,11 @@ function drawClock() {
         else if (S.col.every(v => v)) $('smartMsg').textContent = '鎖沒有反應。兩群要各自連在一起，想想哪個數最好算。';
       }
       if (h.what === 'half' && !S.done[h.k]) S.dx[h.k] = 0;
-      if (h.what === 'cut') S.out = 0;
-      if (h.what === 'piece') {
-        const d = S.drag; S.drag = null;
-        if (d && d.y < 250) { for (let i = 0; i < h.kind; i++) S.parts.push(h.kind > 1 ? (S.parts.length - i ? '#2563c9' : '#3b82f6') : '#e8901c'); beep(520, 0.08, 'square'); return spend(); }
-      }
       drawSmart();
     };
     function openSmart(n) {
       if (S.busy) return;
-      logs[S.n] = S.log; S.n = n; S.log = logs[n]; flip = opened[n] ? .07 : 1; $('smartMsg').textContent = bookDone[n] && !opened[n] ? '抓住右側的書扣，往左把封面翻開。' : ''; drawSmart(); $('smart').hidden = false;
+      logs[S.n] = S.log; S.n = n; S.log = logs[n]; flip = opened[n] ? .07 : 1; $('smartMsg').textContent = bookDone[n] && !opened[n] ? (n === 1 ? '抓住封面往左翻開。' : '抓住右側的書扣，往左把封面翻開。') : ''; drawSmart(); $('smart').hidden = false;
     }
     $('smartClose').onclick = () => { $('smart').hidden = true; };
     addEventListener('resize', () => { if (!$('smart').hidden) drawSmart(); });
