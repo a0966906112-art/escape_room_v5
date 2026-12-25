@@ -792,12 +792,40 @@ body{position:fixed!important;inset:0}
 #case .tome.loose i{background:#e8c56a;transform:rotate(38deg);transform-origin:left top}
 #case .tome em{position:absolute;left:14px;right:0;bottom:10px}#case .tome em svg{width:40px}
 #smartSvg{width:min(98vw,calc((100vh - 70px)*1.87))!important}@media(orientation:portrait){#smartSvg{width:min(98vw,calc((100vh - 70px)*.733))!important}}
-#smartSvg .log{fill:#43260f}#smartSvg .ink{font:800 24px serif;fill:#43260f;text-anchor:middle}#smartSvg .ink.head{font-size:36px}#smartSvg .ink.small{font-size:20px}
+#smartSvg .nudge{animation:nudge 1s infinite;pointer-events:none}@keyframes nudge{50%{transform:translateX(8px)}}#smartSvg .rune{font:800 21px serif;fill:#43260f;text-anchor:middle}#smartSvg .burn{font:800 32px serif;fill:#4a2712;stroke:#f3d6a4;stroke-width:2px;paint-order:stroke;text-anchor:middle}#smartSvg .burn.small{font-size:22px}#smartSvg .gilt{font:800 29px serif;letter-spacing:5px;fill:#e9c77a;stroke:#1a0a04;stroke-width:3px;paint-order:stroke;text-anchor:middle}#smartSvg .gilt.small{font-size:21px}#smartSvg .seal{font:800 18px sans-serif;fill:#3d2112;text-anchor:middle;pointer-events:none}#smartSvg .log{fill:#43260f}#smartSvg .ink{font:800 24px serif;fill:#43260f;text-anchor:middle}#smartSvg .ink.head{font-size:36px}#smartSvg .ink.small{font-size:20px}
 #smartSvg .pull{font:800 26px sans-serif;fill:#3b2110;text-anchor:middle}#smartSvg .free{animation:tug 1s infinite;cursor:grab}@keyframes tug{50%{transform:translateX(-8px)}}#theKey{cursor:pointer}
 #smartSvg .over{animation:blink .6s infinite}@keyframes blink{50%{opacity:.45}}
 #smartSvg .carve{font:900 20px serif;fill:#3b2405;text-anchor:middle;letter-spacing:1px}
 </style>
 <style>#smart{background:repeating-linear-gradient(91deg,rgba(0,0,0,.13) 0 2px,transparent 2px 27px),repeating-linear-gradient(0deg,transparent 0 156px,rgba(0,0,0,.34) 156px 159px),linear-gradient(120deg,#6e4829,#4a2e1a)!important}</style>
+
+<style>/* 舊書架：雷射切割木作風格 */
+#shelfRoom{--grain:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%22120%22%20fill%3D%22none%22%20stroke%3D%22%231e0e05%22%20stroke-width%3D%221.6%22%3E%3Cpath%20d%3D%22M0%209C60%204%20150%2014%20240%209%22%20stroke-opacity%3D%220.55%22/%3E%3Cpath%20d%3D%22M0%2022C60%2020%20150%2024%20240%2022%22%20stroke-opacity%3D%220.33%22/%3E%3Cpath%20d%3D%22M0%2037C60%2030%20150%2044%20240%2037%22%20stroke-opacity%3D%220.49500000000000005%22/%3E%3Cpath%20d%3D%22M0%2052C60%2049%20150%2055%20240%2052%22%20stroke-opacity%3D%220.275%22/%3E%3Cpath%20d%3D%22M0%2068C60%2062%20150%2074%20240%2068%22%20stroke-opacity%3D%220.55%22/%3E%3Cpath%20d%3D%22M0%2083C60%2081%20150%2085%20240%2083%22%20stroke-opacity%3D%220.385%22/%3E%3Cpath%20d%3D%22M0%2097C60%2089%20150%20105%20240%2097%22%20stroke-opacity%3D%220.44000000000000006%22/%3E%3Cpath%20d%3D%22M0%20111C60%20107%20150%20115%20240%20111%22%20stroke-opacity%3D%220.30250000000000005%22/%3E%3C/svg%3E");--light:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%22120%22%20fill%3D%22none%22%20stroke%3D%22%238a5a2a%22%20stroke-width%3D%221.6%22%3E%3Cpath%20d%3D%22M0%209C60%204%20150%2014%20240%209%22%20stroke-opacity%3D%220.45%22/%3E%3Cpath%20d%3D%22M0%2022C60%2020%20150%2024%20240%2022%22%20stroke-opacity%3D%220.27%22/%3E%3Cpath%20d%3D%22M0%2037C60%2030%20150%2044%20240%2037%22%20stroke-opacity%3D%220.405%22/%3E%3Cpath%20d%3D%22M0%2052C60%2049%20150%2055%20240%2052%22%20stroke-opacity%3D%220.225%22/%3E%3Cpath%20d%3D%22M0%2068C60%2062%20150%2074%20240%2068%22%20stroke-opacity%3D%220.45%22/%3E%3Cpath%20d%3D%22M0%2083C60%2081%20150%2085%20240%2083%22%20stroke-opacity%3D%220.315%22/%3E%3Cpath%20d%3D%22M0%2097C60%2089%20150%20105%20240%2097%22%20stroke-opacity%3D%220.36000000000000004%22/%3E%3Cpath%20d%3D%22M0%20111C60%20107%20150%20115%20240%20111%22%20stroke-opacity%3D%220.24750000000000003%22/%3E%3C/svg%3E");--burn:#3d2112;background:var(--grain),repeating-linear-gradient(90deg,#4a2c17 0 118px,#241207 118px 121px,#432713 121px 239px,#241207 239px 242px)!important;border-color:#24130a!important;box-shadow:inset 0 0 0 5px #8a5c38,inset 0 0 60px rgba(0,0,0,.55)!important}
+#shelfRoom h1,#shelfRoom h2,#shelfRoom h3{color:#4a2712!important;background:var(--light),#dcb47c;border:2px solid var(--burn);border-radius:6px;box-shadow:0 4px 0 #8a5f36,3px 8px 6px rgba(0,0,0,.35);padding:4px 18px;text-shadow:0 1px 0 #f3d6a4!important}
+#shelfRoom #shelfMsg,#shelfRoom #nextHint{color:#f6deb0!important;text-shadow:0 2px 0 #1e0e05}
+/* 按鈕：有厚度的小木片（彩色書與書本另外處理） */
+#shelfRoom button:not(.tome):not(.cbook):not(.drawer){background:var(--light),#dcb47c!important;color:#4a2712!important;border:2px solid var(--burn)!important;border-radius:7px!important;box-shadow:0 4px 0 #8a5f36,2px 7px 5px rgba(0,0,0,.35)!important;text-shadow:0 1px 0 #f3d6a4;font-weight:800}
+#shelfRoom button:not(.tome):not(.cbook):not(.drawer):active{translate:0 3px;box-shadow:0 1px 0 #8a5f36!important}
+/* 紙條：烙字的樺木板，四角木釘 */
+#shelfRoom .paper{color:var(--burn)!important;background:radial-gradient(circle at 10px 10px,#3d2112 0 2px,#b98a55 3px 5px,transparent 6px),radial-gradient(circle at calc(100% - 10px) 10px,#3d2112 0 2px,#b98a55 3px 5px,transparent 6px),var(--light),#dcb47c!important;border:3px solid var(--burn)!important;border-radius:8px!important;box-shadow:0 6px 0 #8a5f36,4px 10px 8px rgba(0,0,0,.35),inset 0 0 0 2px #f3d6a4!important}
+/* 書櫃本體：胡桃木框＋指接榫 */
+#shelfRoom #case{background:var(--grain),#2a170b!important;border:16px solid transparent!important;border-top-width:22px!important;border-radius:14px!important;border-image:none!important;background-clip:padding-box!important;box-shadow:0 0 0 2px #24130a,0 8px 0 2px #24130a,8px 16px 14px rgba(0,0,0,.45),inset 0 10px 18px rgba(0,0,0,.6)!important;outline:0}
+#shelfRoom #case::before{content:"";position:absolute;inset:-22px -16px -16px;border-radius:14px;pointer-events:none;z-index:4;padding:22px 16px 16px;background:repeating-linear-gradient(90deg,transparent 0 26px,#c99d63 26px 48px) top/100% 11px no-repeat,repeating-linear-gradient(90deg,transparent 0 26px,#c99d63 26px 48px) bottom/100% 9px no-repeat,repeating-linear-gradient(0deg,transparent 0 26px,#c99d63 26px 48px) left/8px 100% no-repeat,repeating-linear-gradient(0deg,transparent 0 26px,#c99d63 26px 48px) right/8px 100% no-repeat,var(--grain),#6a4328;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* 層板 */
+#shelfRoom #case .tier{border:0!important;border-bottom:14px solid transparent!important;border-image:linear-gradient(#e3bd85 0 35%,#8a5c38 35% 85%,#24130a 85%) 0 0 14 0/0 0 14px 0 stretch!important}
+/* 三本書：染色木書，上下榫頭 */
+#shelfRoom #case .tome{background-image:var(--grain)!important;border:4px solid #6a4328!important;outline:2px solid #24130a;box-shadow:inset 14px 0 0 rgba(0,0,0,.3),inset 0 0 0 2px #24130a,0 5px 0 #24130a,6px 9px 8px rgba(0,0,0,.45)!important}
+#shelfRoom #case .tome::before{content:"";position:absolute;left:14px;right:4px;top:-3px;bottom:-3px;pointer-events:none;background:repeating-linear-gradient(90deg,#c99d63 0 12px,transparent 12px 24px) top/100% 8px no-repeat,repeating-linear-gradient(90deg,#c99d63 0 12px,transparent 12px 24px) bottom/100% 8px no-repeat}
+#shelfRoom #case .tome.open{box-shadow:inset 14px 0 0 rgba(0,0,0,.3),0 0 18px 5px #ffd257aa!important}
+#shelfRoom #case .tome span{color:#4a2712;background:var(--light),#e3bd85;border:2px solid var(--burn);border-radius:6px;padding:8px 3px;font-weight:800;box-shadow:0 3px 0 #8a5f36;position:relative;z-index:1}
+#shelfRoom #case .tome i{background:radial-gradient(circle at 50% 40%,#2a170b 0 5px,#e3bd85 6px);border-color:var(--burn);box-shadow:-12px 0 0 -4px #6a4328,0 3px 0 -1px #24130a}
+#shelfRoom #case .tome.loose i{background:#e3bd85}
+/* 彩色魔法書：上色木書，顏色保持清楚 */
+#shelfRoom .cbook{background-image:var(--grain)!important;border:3px solid var(--burn)!important;border-radius:5px!important;box-shadow:inset 0 0 0 3px rgba(243,214,164,.55),0 5px 0 #24130a,4px 8px 6px rgba(0,0,0,.45)!important;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.6)}
+#shelfRoom .cslot{color:#f6deb0}
+#shelfRoom #case .drawer{background:radial-gradient(circle at 16px 50%,#3d2112 0 3px,#dcb47c 4px 8px,transparent 9px),radial-gradient(circle at calc(100% - 16px) 50%,#3d2112 0 3px,#dcb47c 4px 8px,transparent 9px),var(--grain),#7a4f2a!important;color:#fbe7c0!important;border:3px solid #24130a!important;border-radius:6px!important;box-shadow:inset 0 0 0 3px #a8744a,0 4px 0 #24130a!important;text-shadow:0 2px 0 #24130a}
+#shelfRoom #case .leaf{background:var(--grain),#6a4328;border-color:#24130a;box-shadow:inset 0 0 0 6px #c99d63}
+</style>
 </head>
 <body>
   <div class="layout">
@@ -1722,47 +1750,51 @@ function drawClock() {
     draw();
     // 第二層智慧鎖：一、自己下刀再拉開；二、借一條湊整，再拿走
     const sm = $('smartSvg'), SU = 22, SH = 6 * SU, SY = 150;
-    const bookDone = [false, false, true], logs = [['6 × 13'], ['6 × 198'], []];
-    const S = { n: 0, cut: 0, col: Array(13).fill(0), dx: [0, 0], done: [false, false], step: 'dial', cross: [false, false, false, false, false, false, false], target: [1188, 1182, 1176, 1170, 1164][Math.floor(Math.random() * 5)], spin: null, peek: false, sx: 0, sy: 0, out: 0, busy: false, fall: 0, log: logs[0] };
+    const bookDone = [false, false, false], logs = [['6 × 13'], ['6 × 198'], []];
+    const S = { n: 0, cut: 0, col: Array(13).fill(0), dx: [0, 0], done: [false, false], step: 'dial', grp: 2, per: 2, run: null, landed: false, jam: false, t2: 0, step3: '', cross: [false, false, false, false, false, false, false], target: [1188, 1182, 1176, 1170, 1164][Math.floor(Math.random() * 5)], spin: null, peek: false, sx: 0, sy: 0, out: 0, busy: false, fall: 0, log: logs[0] };
     let sg = null; // 正在拖的東西
     const AX = 260 - 13 * SU / 2, BX = 260 - 20 * SU / 2;
     const LIFT = 28;
     // 連續 10 排一個方向＋連續 3 排反方向（上下、左右都不限），回傳左群排數
     const grouped = () => [10, 3].find(a => { const d = S.col[0]; return d !== 0 && S.col.every((v, i) => v === (i < a ? d : -d)); }) || 0;
-    const column = (i, lit) => { const d = S.col[i], x = AX + i * SU, y = SY + d * LIFT; let g = `<rect x="${x - 1}" y="${y - 9}" width="${SU}" height="${SH + 16}" fill="${lit ? '#7df0d0' : '#c49a58'}" stroke="#12070a"/>`; for (let j = 0; j < 6; j++) g += `<rect x="${x}" y="${y + j * SU}" width="${SU - 2}" height="${SU - 2}" fill="${d > 0 ? '#e8901c' : '#3b82f6'}"/>`; return g; };
+    const column = (i, lit) => { const d = S.col[i], x = AX + i * SU, y = SY + d * LIFT; let g = plank(x - 1, y - 9, SU, SH + 18, 3, lit ? '#9fd8b4' : '#d9b077'); for (let j = 0; j < 6; j++) g += wblock(x + 1, y + j * SU + 1, SU - 4, SU - 4, d > 0 ? '#c97f3c' : '#4a7ea6'); return g; };
     const tag = (x, y, t, big) => `<text x="${x}" y="${y}" class="tag${big ? ' whole' : ''}">${t}</text>`;
     const slab = (x, y, w, fill, lit, pad = [9, 9]) => {
-      let g = `<rect x="${x - pad[0]}" y="${y - 9}" width="${w * SU + pad[0] + pad[1] - 2}" height="${SH + 16}" rx="7" fill="${lit ? '#7df0d0' : '#c49a58'}" stroke="#12070a" stroke-width="2"/>`;
-      for (let i = 0; i < w; i++) for (let j = 0; j < 6; j++) g += `<rect x="${x + i * SU}" y="${y + j * SU}" width="${SU - 2}" height="${SU - 2}" fill="${fill}"/>`;
+      let g = plank(x - pad[0], y - 9, w * SU + pad[0] + pad[1] - 2, SH + 18, 7, lit ? '#9fd8b4' : '#d9b077');
+      for (let i = 0; i < w; i++) for (let j = 0; j < 6; j++) g += wblock(x + i * SU + 1, y + j * SU + 1, SU - 4, SU - 4, fill);
       return g;
     };
     const home = () => innerHeight > innerWidth ? [430, 340] : [440, 330]; // 借用條的停放位置
-    const opened = [false, false, false], COVER = ['#8a3b2e', '#2e5a6b', '#6b4a7a'], NAMES = ['智慧之書', '借還之書', '祕密之書'];
-    const NOTE = ['分開拿，一個也不能少。', '打叉的，記得要扣掉。', '這本書的機關還在設計中。'];
+    newPuzzle();
+    const opened = [false, false, false], COVER = ['#8a3b2e', '#2e5a6b', '#6b4a7a'], NAMES = ['智慧之書', '借還之書', '分寶之書'];
+    const NOTE = ['分開拿，一個也不能少。', '打叉的，記得要扣掉。', '連著除，等於一次除掉兩數相乘。'];
     const book = () => innerHeight > innerWidth ? { x0: -22, x1: 420, y0: -6, y1: 474, tall: true } : { x0: -34, x1: 480, y0: -6, y1: 474, tall: false };
     let flip = 1; // 封面寬度比例：1 闔上，0.07 翻開
     const keyHole = B => [(B.x0 + B.x1) / 2 + 6, 292];
-    const offs = () => S.n === 1 ? { ox: 0, oy: 0 } : ({ ox: S.n === 0 ? (book().tall ? 110 : 160) : (book().tall ? 60 : 140), oy: 18 }); // 鎖跨在書的右側邊
+    const offs = () => S.n >= 1 ? { ox: 0, oy: 0 } : ({ ox: S.n === 0 ? (book().tall ? 110 : 160) : (book().tall ? 60 : 140), oy: 18 }); // 鎖跨在書的右側邊
     function pages(B) {
       const { x0, x1, y0, y1, tall } = B, mid = (x0 + x1) / 2, [kx, ky] = keyHole(B);
-      let g = `<rect x="${x0 + 22}" y="${y0 + 14}" width="${x1 - x0 - 6}" height="${y1 - y0 + 4}" rx="14" fill="#000" opacity=".38"/><rect x="${x0 + 12}" y="${y0 + 6}" width="${x1 - x0 - 6}" height="${y1 - y0}" rx="8" fill="#c9a868"/><rect x="${x0 + 10}" y="${y0 + 3}" width="${x1 - x0 - 12}" height="${y1 - y0 - 3}" rx="8" fill="#f2dca6" stroke="#8a6a2e" stroke-width="2"/>`;
+      let g = `<rect x="${x0 + 22}" y="${y0 + 14}" width="${x1 - x0 - 6}" height="${y1 - y0 + 4}" rx="14" fill="#000" opacity=".38"/><rect x="${x0 + 12}" y="${y0 + 6}" width="${x1 - x0 - 6}" height="${y1 - y0}" rx="8" fill="#8a5f36"/>` + plank(x0 + 10, y0 + 3, x1 - x0 - 12, y1 - y0 - 3, 8, '#dcb47c') + [[x0 + 26, y0 + 18], [x1 - 18, y0 + 18], [x0 + 26, y1 - 16], [x1 - 18, y1 - 16]].map(q => peg(...q)).join('');
       if (flip === 1) return g;
       g += `<text x="${kx}" y="76" class="ink head">《${NAMES[S.n]}》</text><text x="${kx}" y="136" class="ink">${NOTE[S.n]}</text>`;
-      g += `<rect x="${kx - 100}" y="${ky - 100}" width="200" height="200" rx="6" fill="#2a170b" stroke="#8a6a2e" stroke-width="10"/><path d="M${kx - 96} ${ky + 96}V${ky - 96}H${kx + 96}" fill="none" stroke="#000" stroke-width="8" opacity=".6"/>`;
-      if (!keys[S.n]) g += `<g id="theKey" transform="translate(${kx} ${ky})"><g fill="none" stroke="#ffd257" stroke-width="13"><circle cx="-42" cy="0" r="27"/><path d="M-15 0H74M52 0v30M72 0v22"/></g><rect x="-90" y="-60" width="180" height="120" fill="transparent"/></g><text x="${kx}" y="${ky + 140}" class="ink small">點一下，取出鑰匙</text>`;
+      g += `<rect x="${kx - 100}" y="${ky - 100}" width="200" height="200" rx="6" fill="#2a160a" stroke="#8a5c38" stroke-width="10"/><path d="M${kx - 96} ${ky + 96}V${ky - 96}H${kx + 96}" fill="none" stroke="#000" stroke-width="8" opacity=".6"/>`;
+      if (!keys[S.n]) g += `<g id="theKey" transform="translate(${kx} ${ky})"><g fill="none" stroke="#3d2112" stroke-width="17" stroke-linecap="round"><circle cx="-42" cy="0" r="27"/><path d="M-15 0H74M52 0v30M72 0v22"/></g><g fill="none" stroke="#e3bd85" stroke-width="12" stroke-linecap="round"><circle cx="-42" cy="0" r="27"/><path d="M-15 0H74M52 0v30M72 0v22"/></g><rect x="-90" y="-60" width="180" height="120" fill="transparent"/></g><text x="${kx}" y="${ky + 140}" class="ink small">點一下，取出鑰匙</text>`;
       else g += `<text x="${kx}" y="${ky + 140}" class="ink small">鑰匙拿走了</text>`;
       return g;
     }
     function cover(B, inner) {
       const { x0, x1, y0, y1 } = B, W = x1 - x0, H = y1 - y0, my = (y0 + y1) / 2, free = bookDone[S.n] && !opened[S.n];
+      const stained = `<g transform="translate(${x0} 0) scale(${flip} 1) translate(${-x0} 0)">${woodCover(B)}<rect x="${x0 + 20}" y="${y0 + 24}" width="${W - 40}" height="${H - 44}" rx="7" fill="#8a5f36"/><rect x="${x0 + 20}" y="${y0 + 20}" width="${W - 40}" height="${H - 40}" rx="7" fill="${COVER[S.n]}" stroke="${BURN}" stroke-width="2.5"/>${grain(x0 + 22, y0 + 22, W - 44, H - 44, '#000', .2, 26, 4)}${[[x0 + 33, y0 + 33], [x1 - 33, y0 + 33], [x0 + 33, y1 - 33], [x1 - 33, y1 - 33]].map(q => peg(...q)).join('')}`;
       let g = `<g transform="translate(${x0} 0) scale(${flip} 1) translate(${-x0} 0)"><rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="14" fill="${COVER[S.n]}" stroke="#12070a" stroke-width="4"/>`;
       g += `<rect x="${x0}" y="${y0}" width="26" height="${H}" rx="8" fill="#000" opacity=".35"/>` + [.12, .3, .7, .88].map(t => `<rect x="${x0}" y="${y0 + H * t}" width="26" height="9" fill="#d8b25a"/>`).join('');
       g += `<rect x="${x0 + 32}" y="${y0 + 8}" width="${W - 40}" height="${H - 16}" rx="8" fill="none" stroke="#d8b25a" stroke-width="3"/>`;
       g += `<path d="M${x1} ${y0 + 56}V${y0 + 12}Q${x1} ${y0} ${x1 - 12} ${y0}H${x1 - 56}Z M${x1} ${y1 - 56}V${y1 - 12}Q${x1} ${y1} ${x1 - 12} ${y1}H${x1 - 56}Z" fill="#d8b25a" stroke="#6b4d16" stroke-width="2"/>`;
+      if (S.n === 2) return `<g transform="translate(${x0} 0) scale(${flip} 1) translate(${-x0} 0)">${antiqueCover(B)}${flip > .45 ? inner : ''}</g>`;
+      g = stained;
       if (flip > .45) g += inner; // 翻過一半就只看到皮面
       // 側邊中間的書扣
       const out = bookDone[S.n] ? 14 : 0;
-      if (!opened[S.n] && (S.n === 2 || (S.n === 0 && bookDone[0]))) g += `<g class="${free ? 'free' : ''}"><rect x="${x1 - 14 + out}" y="${my - 36}" width="36" height="72" rx="8" fill="#3b2110" stroke="#12070a" stroke-width="3"/><rect x="${x1 - 12 + out}" y="${my - 24}" width="26" height="48" rx="6" fill="#e8c56a" stroke="#6b4d16" stroke-width="3"/>`
+      if (!opened[S.n] && (S.n === 0 && bookDone[0])) g += `<g class="${free ? 'free' : ''}"><rect x="${x1 - 14 + out}" y="${my - 36}" width="36" height="72" rx="8" fill="#7a4f2a" stroke="#24130a" stroke-width="3"/><rect x="${x1 - 12 + out}" y="${my - 24}" width="26" height="48" rx="6" fill="#e3bd85" stroke="#3d2112" stroke-width="2.5"/>`
         + (bookDone[S.n] ? `<text x="${x1 + 1 + out}" y="${my + 9}" class="pull">⇦</text>` : `<circle cx="${x1 + 1}" cy="${my - 4}" r="6" fill="#2a170b"/><path d="M${x1 - 2} ${my}h6l3 14h-12z" fill="#2a170b"/>`) + '</g>';
       return g + '</g>';
     }
@@ -1774,19 +1806,22 @@ function drawClock() {
       const u = 20, x1 = tall ? 420 : 480, a = (tall ? -22 : -34) + 24, b = x1 - 7 * u - 3; // b：皮帶右端，剛好壓住鎖孔、不蓋到格子
       return { u, x1, top: 62, mid: 198, low: 334, b, knob: [(a + b) / 2, 456] };
     };
-    const DEFS = `<defs><linearGradient id="deep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".96"/></linearGradient><linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e2a0"/><stop offset=".45" stop-color="#c99a45"/><stop offset=".7" stop-color="#e8c56a"/><stop offset="1" stop-color="#7a5620"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4021"/><stop offset=".5" stop-color="#4a2a14"/><stop offset="1" stop-color="#2b170a"/></linearGradient></defs>`;
+    const DEFS = `<defs><linearGradient id="deep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".96"/></linearGradient><linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d6a4"/><stop offset=".45" stop-color="#d4a86c"/><stop offset=".7" stop-color="#e3bd85"/><stop offset="1" stop-color="#96683c"/></linearGradient><linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a42"/><stop offset=".5" stop-color="#75492a"/><stop offset="1" stop-color="#553119"/></linearGradient><pattern id="wg" width="120" height="44" patternUnits="userSpaceOnUse"><path d="M0 6C30 2 75 11 120 6M0 17C40 20 80 13 120 17M0 29C25 23 90 35 120 29M0 39C50 41 70 36 120 39" fill="none" stroke="#2a1206" stroke-opacity=".3" stroke-width="1.2"/></pattern></defs>`;
+    // 一塊上漆的小木塊：側邊、表面、燒邊、木紋
+    const wblock = (x, y, w, h, fill, r = 3) => `<rect x="${x}" y="${y + 2}" width="${w}" height="${h}" rx="${r}" fill="#2a160a"/><rect x="${x}" y="${y}" width="${w}" height="${h - 1}" rx="${r}" fill="${fill}" stroke="#3d2112" stroke-width="1.2"/><path d="M${x + 2} ${y + h * .34}q${w * .45} ${-h * .12} ${w - 4} 0M${x + 2} ${y + h * .7}q${w * .55} ${h * .1} ${w - 4} 0" fill="none" stroke="#2a1206" stroke-opacity=".32"/>`;
+    const plank = (x, y, w, h, r, face) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${face}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#wg)" stroke="#3d2112" stroke-width="2"/>`;
     const screw = (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="url(#brass)" stroke="#4a3310" stroke-width="1.5"/><path d="M${x - 3} ${y + 2}l6 -4" stroke="#4a3310" stroke-width="1.5"/>`;
     // 皮帶（跟著封面）：縫線、鉚釘、嵌在上面的密碼輪，末端是扣舌
     const belt = (p, B, y, chars, hidden) => {
       const mid = y + 3 * p.u, a = B.x0 + 24, b = p.b, c = (a + b) / 2;
       let g = (hidden ? '' : `<rect x="${b - 8}" y="${mid - 11}" width="30" height="22" rx="7" fill="url(#brass)" stroke="#4a3310" stroke-width="2"/>`)
-        + `<rect x="${a}" y="${mid - 40}" width="${b - a}" height="80" rx="9" fill="url(#leather)" stroke="#12070a" stroke-width="3"/><path d="M${a + 8} ${mid - 34}H${b - 8}M${a + 8} ${mid + 34}H${b - 8}" stroke="#d8b25a" stroke-width="1.8" stroke-dasharray="7 5"/>`
-        + screw(a + 14, mid) + screw(b - 13, mid);
+        + `<rect x="${a + 3}" y="${mid - 32}" width="${b - a}" height="80" rx="9" fill="#000" opacity=".3"/><rect x="${a}" y="${mid - 35}" width="${b - a}" height="80" rx="9" fill="#3b2112"/>` + plank(a, mid - 40, b - a, 80, 9, '#8a5a34')
+        + peg(a + 14, mid, 6) + peg(b - 13, mid, 6);
       const w = chars.length * 44;
-      g += `<rect x="${c - w / 2 - 6}" y="${mid - 31}" width="${w + 12}" height="62" rx="9" fill="url(#brass)" stroke="#4a3310" stroke-width="2.5"/>`;
+      g += `<rect x="${c - w / 2 - 6}" y="${mid - 27}" width="${w + 12}" height="62" rx="9" fill="#7a4f2a"/>` + plank(c - w / 2 - 6, mid - 31, w + 12, 62, 9, '#d9b077');
       chars.forEach((ch, k) => {
         const cx = c - w / 2 + 22 + k * 44;
-        const tile = v => `<rect x="${cx - 19}" y="${mid - 26}" width="38" height="52" rx="6" fill="#fff6dd" stroke="#7a5620" stroke-width="2"/><path d="M${cx - 19} ${mid - 17}h38M${cx - 19} ${mid + 17}h38" stroke="#c9a868" stroke-width="1.5"/><text x="${cx}" y="${mid + 11}" class="ink head">${v}</text>`;
+        const tile = v => `<rect x="${cx - 19}" y="${mid - 26}" width="38" height="52" rx="6" fill="#f3dcae" stroke="#3d2112" stroke-width="2"/><path d="M${cx - 19} ${mid - 17}h38M${cx - 19} ${mid + 17}h38" stroke="#b98a55" stroke-width="1.5"/><text x="${cx}" y="${mid + 11}" class="ink head">${v}</text>`;
         if (typeof ch === 'string') { g += tile(ch); return; }
         // 翻頁鐘：上半頁往下蓋，露出新數字
         const id = `flap${y}_${k}`, half = (v, low) => `<g clip-path="url(#${id}${low ? 'b' : 't'})">${tile(v)}</g>`;
@@ -1807,8 +1842,8 @@ function drawClock() {
       let tail = '';
       for (let a = p.x1 - 2 + d; a < hx + rx; a += u * dip(a)) {
         const z = dip(a), w = u * z, hh = h * z;
-        tail += `<rect x="${a - .5}" y="${mid - hh / 2 - 6 * z}" width="${w + 1}" height="${hh + 12 * z}" fill="#c99a45"/><rect x="${a - .5}" y="${mid - hh / 2 - 1}" width="${w + 1}" height="${hh + 2}" fill="#10182e"/>`;
-        for (let j = 0; j < 6; j++) tail += `<rect x="${a}" y="${mid - hh / 2 + j * u * z}" width="${w - 2}" height="${u * z - 2}" rx="${4 * z}" fill="#3b82f6"/>`;
+        tail += `<rect x="${a - .5}" y="${mid - hh / 2 - 6 * z}" width="${w + 1}" height="${hh + 12 * z}" fill="#a9744a"/><rect x="${a - .5}" y="${mid - hh / 2 - 1}" width="${w + 1}" height="${hh + 2}" fill="#2a160a"/>`;
+        for (let j = 0; j < 6; j++) tail += `<rect x="${a}" y="${mid - hh / 2 + j * u * z}" width="${w - 2}" height="${u * z - 2}" rx="${4 * z}" fill="#4a7ea6" stroke="#3d2112"/>`;
       }
       const cx = p.x1 - cols / 2 * u, z = dip(cx + d), ang = (k === 2 ? 3 : -3) * open * (1 - Math.min(1, pull * 4));
       const plate = `<g transform="translate(${cx + d} ${mid}) rotate(${ang}) scale(${z}) translate(${-cx} ${-mid})">${band(p, y, cols, cross)}</g>`;
@@ -1821,20 +1856,136 @@ function drawClock() {
     const band = (p, y, cols, cross) => { // 鎖座本體
       const u = p.u, x = p.x1 - cols * u, h = 6 * u, mid = y + h / 2;
       let g = `<path d="M${p.x1} ${y - 8}H${x - 10}q-8 0 -8 8V${y + h}q0 8 8 8H${p.x1}" fill="url(#brass)" stroke="#4a3310" stroke-width="3"/>`
-        + `<rect x="${x - 4}" y="${y - 4}" width="${cols * u + 4}" height="${h + 8}" fill="#10182e"/>`
+        + `<rect x="${x - 4}" y="${y - 4}" width="${cols * u + 4}" height="${h + 8}" fill="#2a160a"/>`
         + `<rect x="${x - 14}" y="${mid - 15}" width="7" height="30" rx="3" fill="#2b170a"/>` + screw(x - 11, y - 3) + screw(x - 11, y + h + 3);
       for (let i = 0; i < cols; i++) for (let j = 0; j < 6; j++) {
         const c = x + i * u, d = y + j * u, X = cross && cross[i];
-        g += `<rect x="${c}" y="${d}" width="${u - 2}" height="${u - 2}" rx="4" fill="${X && S.peek && cross === S.cross ? '#ef4444' : X ? '#64748b' : '#3b82f6'}" stroke="#1d4ed8" stroke-width="1.5"/><path d="M${c + 4} ${d + u - 9}V${d + 5}H${c + u - 9}" fill="none" stroke="#bfdbfe" stroke-width="2.5" stroke-linecap="round"/>`;
-        if (X) g += `<path d="M${c + 6} ${d + 6}l${u - 14} ${u - 14}m0 ${14 - u}l${14 - u} ${u - 14}" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`;
+        g += wblock(c, d, u - 2, u - 3, X && S.peek && cross === S.cross ? '#b4483a' : X ? '#9c8468' : '#4a7ea6');
+        if (X) g += `<path d="M${c + 6} ${d + 6}l${u - 14} ${u - 14}m0 ${14 - u}l${14 - u} ${u - 14}" stroke="#2a160a" stroke-width="3.5" stroke-linecap="round"/>`;
       }
       return g;
     };
+    // 分寶之書：拖一袋進漏斗 → 第一個機關分一半 → 第二個機關分三份 → 剩下的落進轉盤。12 個凹槽顏色全對才開鎖
+    const PULL = 104, BAGS = [[12, 'B'], [18, 'R'], [6, 'R'], [24, 'B'], [18, 'B'], [6, 'B'], [12, 'B'], [6, 'R']], RING = 'BBBBRRRBBRRB';
+    const INK = { R: ['url(#g3red)', 'url(#g3haloR)', '#6e0f1d'], B: ['url(#g3gem)', 'url(#g3halo)', '#06324f'] };
+    const bead = (x, y, c = 'B', r = 5.8) => `<circle cx="${x.toFixed(1)}" cy="${(y + 1.6).toFixed(1)}" r="${r}" fill="#000" opacity=".35"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${INK[c][0]}" stroke="${INK[c][2]}" stroke-width="1.1"/>`;
+    const lin = (id, stops, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
+    const rad = (id, stops, cx = .5, cy = .5, r = .5) => `<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}">${stops.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
+    const DEFS3 = '<defs>' + lin('g3top', [[0, '#000', .7], [1, '#000', 0]]) + lin('g3side', [[0, '#000', .6], [1, '#000', 0]], 1, 0) + rad('g3red', [[0, '#f4b09c'], [.35, '#cf5a42'], [1, '#8a2a18']], .38, .34, .68) + rad('g3haloR', [[0, '#ff9aa6', .5], [1, '#ff9aa6', 0]]) + lin('g3rose', [[0, '#9c4b52'], [.35, '#f6bcc0'], [.65, '#dd8990'], [1, '#85363f']], 1, 0) + lin('g3sky', [[0, '#3f7390'], [.35, '#c4e8fa'], [.65, '#86bcd8'], [1, '#32607a']], 1, 0) + rad('g3gem', [[0, '#b4d3ea'], [.35, '#4a86b4'], [1, '#1d4568']], .38, .34, .68) + rad('g3halo', [[0, '#7fe6ff', .55], [1, '#7fe6ff', 0]])
+      + rad('g3night', [[0, '#3a2b52'], [.7, '#221630'], [1, '#120b1b']], .45, .35, .8) + rad('g3glow', [[0, '#ffe9a0', .95], [.55, '#ffb13c', .5], [1, '#ffb13c', 0]])
+      + lin('g3wood', [[0, '#5a3418'], [.5, '#3e220f'], [1, '#2a1508']]) + lin('g3velvet', [[0, '#1a0710'], [.3, '#4a1226'], [1, '#5c1a30']])
+      + lin('g3cloth', [[0, '#7d5a2c'], [.35, '#e3c48a'], [.65, '#c49a5c'], [1, '#6b4a22']], 1, 0) + lin('g3bowl', [[0, '#fff0b8'], [.4, '#d2a44c'], [1, '#6b4a18']]) + '</defs>';
+    const cog = (x, y, r, teeth, turn, fill) => { let d = ''; for (let k = 0; k < teeth * 4; k++) { const a = turn + k / teeth / 4 * 2 * Math.PI, q = k % 4 < 2 ? r : r * .78; d += `${k ? 'L' : 'M'}${(x + q * Math.cos(a)).toFixed(1)} ${(y + q * Math.sin(a)).toFixed(1)}`; } return `<path d="${d}Z" fill="${fill}" stroke="#2a170b" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="${r * .3}" fill="#2a170b"/>`; };
+    const marblePos = B => {
+      const L = B.x0 + 30, R = B.x1 - 14, W = R - L, X = k => L + W * k, tall = B.tall;
+      return { L, R, W, X, fx: L + 40, A: 146, Bt: 180, dx: B.x1 - 36, dy: 268,
+        pile: [[X(.02), X(.37), 12], [X(.39), X(.58), 6], [X(.60), X(.79), 6]],
+        bag: i => tall ? [60 + (i % 4) * 140, 572 + Math.floor(i / 4) * 130] : [586 + (i % 3) * 104, 104 + Math.floor(i / 3) * 132] };
+    };
+    const along = (pts, t) => { // 沿折線走
+      const len = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1])); let d = Math.max(0, Math.min(1, t)) * len.reduce((a, b) => a + b, 0), i = 0;
+      while (i < len.length - 1 && d > len[i]) d -= len[i++];
+      const u = len[i] ? d / len[i] : 0; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * u, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * u];
+    };
+    const spot = (p, k, i) => { const [a, b, per] = p.pile[k], gap = Math.min(11.5, (b - a - 12) / per); return [(a + b) / 2 + (i % per - (per - 1) / 2) * gap, 446 - Math.floor(i / per) * 11.5]; };
+    const firstBad = (n, c) => { for (let j = 0; j < n / 6; j++) if (RING[S.seq.length + j] !== c) return j; return -1; };
+    const DROP = 5300, EACH = 450;
+    // 時間 t（毫秒）時正在路上的珠子。track：軌道上；top：落向轉盤；piles：已經滾到底部的；dial：已經進轉盤幾顆
+    function rolling(p, n, c, t) {
+      const h = n / 2, m = n / 6, c1 = [p.X(.24), 140], c2 = [p.X(.67), 172], bad = firstBad(n, c);
+      let g = '', top = '', dial = 0, turn = 0; const piles = [0, 0, 0];
+      const put = (pts, u) => { g += bead(...along(pts, u), c); };
+      const waste = (k, from, i, u) => { const to = spot(p, k, S.piles[k].length + i); if (u >= 1) { piles[k]++; g += bead(...to, c, 5); } else if (u > 0) put([from, [(p.pile[k][0] + p.pile[k][1]) / 2, 372], to], u); };
+      for (let i = 0; i < n; i++) { const u = (t - 200 - i * 35) / 450; if (u > 0 && u < 1) put([[p.fx, 80], [p.fx, 98], c1], u); }
+      for (let j = 0; j < h; j++) {
+        const slot = [p.X(.555) - (j % 8) * 11.5, p.A - 7 - Math.floor(j / 8) * 11.5], into = (t - 3000 - j * 40) / 500, out = (t - 1300 - j * 60) / 600;
+        if (out > 0 && t < 3000 + j * 40) put([c1, [p.X(.36), p.A - 7], slot], out);
+        else if (into >= 0 && into < 1) put([slot, [p.X(.58), p.A - 7], c2], into);
+        waste(0, c1, j, (t - 1300 - j * 70) / 900);
+      }
+      for (let j = 0; j < 2 * m; j++) waste(1 + j % 2, c2, Math.floor(j / 2), (t - 3900 - j * 90) / 900);
+      for (let j = 0; j < m; j++) {
+        const slot = [p.dx - j * 13, p.Bt - 7], out = (t - 3900 - j * 100) / 600, start = DROP + j * EACH;
+        if (bad >= 0 && j > bad) { if (out > 0) put([c2, [p.X(.78), p.Bt - 7], slot], out); continue; }
+        const drop = (t - start) / 300;
+        if (drop >= 1) { dial++; if (j !== bad) turn += Math.max(0, Math.min(1, (t - start - 300) / 150)); }
+        else if (drop > 0) top += bead(...along([slot, [p.dx, p.Bt - 4], [p.dx, p.dy - 46]], drop), c);
+        else if (out > 0) put([c2, [p.X(.78), p.Bt - 7], slot], out);
+      }
+      return { g, top, piles, dial, turn, bad };
+    }
+    const sack = (x, y, n, c, k = 1) => { const [hi, lo] = c === 'R' ? ['#96382c', '#451410'] : ['#2f5f7c', '#10293a'], id = 'lac' + c;
+      return `<g transform="translate(${x} ${y}) scale(${k})"><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset="1" stop-color="${lo}"/></linearGradient><rect x="-29" y="-18" width="68" height="58" rx="5" fill="#000" opacity=".35"/><rect x="-33" y="-24" width="66" height="58" rx="5" fill="url(#${id})" stroke="#0c0402" stroke-width="1.5"/>`
+        + `<path d="M-31 -22H31" stroke="#fff" stroke-opacity=".25"/><rect x="-28" y="-33" width="56" height="13" rx="4" fill="#0c0402"/>` + [-18, -6, 6, 18].map((bx, i) => bead(bx, -27 - (i % 2) * 3, c, 5.5)).join('')
+        + [[-33, -24, 1, 1], [33, -24, -1, 1], [-33, 34, 1, -1], [33, 34, -1, -1]].map(([cx, cy, a, b]) => `<path d="M${cx} ${cy}h${13 * a}L${cx} ${cy + 13 * b}z" fill="url(#a3brass)"/>`).join('')
+        + `<rect x="-20" y="-10" width="40" height="28" rx="3" fill="url(#a3brass)" stroke="#0c0402"/><text x="0" y="10.5" class="seal">${n}</text></g>`; };
+    // ── 分寶之書：雷射切割木製機關書 ──
+    const BURN = '#3d2112', woodCache = {};
+    function grain(x, y, w, h, c, o, n, seed) { // 木紋
+      let d = '';
+      for (let k = 0; k < n; k++) { const yy = y + (k + .5) * h / n + Math.sin(k * 7.3 + seed) * h / n * .4, a = 2 + Math.abs(Math.sin(k * 3.1 + seed)) * 7, m = Math.sin(k * 5.7 + seed) * w * .2;
+        d += `M${x} ${yy.toFixed(1)}C${(x + w * .3 + m).toFixed(1)} ${(yy - a).toFixed(1)} ${(x + w * .65 + m).toFixed(1)} ${(yy + a).toFixed(1)} ${x + w} ${(yy - a * .3).toFixed(1)}`; }
+      return `<path d="${d}" fill="none" stroke="${c}" stroke-opacity="${o}" stroke-width="1.3"/>`;
+    }
+    function woodCover(B) { // 胡桃木外框＋指接榫
+      const key = 'cv' + B.x0 + '_' + B.x1;
+      if (woodCache[key]) return woodCache[key];
+      const { x0, x1, y0, y1 } = B, W = x1 - x0, H = y1 - y0;
+      let g = `<rect x="${x0}" y="${y0 + 7}" width="${W}" height="${H}" rx="7" fill="#24130a"/><rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="7" fill="#6a4328" stroke="#24130a" stroke-width="2.5"/>` + grain(x0 + 3, y0, W - 6, H, '#2e180b', .55, 28, 2);
+      for (let x = x0 + 34; x < x1 - 40; x += 44) g += `<rect x="${x}" y="${y0 + 1}" width="22" height="12" fill="#c99d63" stroke="${BURN}" stroke-width="1.5"/><rect x="${x}" y="${y1 - 13}" width="22" height="12" fill="#c99d63" stroke="${BURN}" stroke-width="1.5"/>`;
+      for (let y = y0 + 34; y < y1 - 40; y += 44) g += `<rect x="${x1 - 13}" y="${y}" width="12" height="22" fill="#c99d63" stroke="${BURN}" stroke-width="1.5"/>`;
+      [.14, .72].forEach(t => { const y = y0 + H * t; g += `<rect x="${x0 - 4}" y="${y}" width="24" height="${H * .14}" rx="7" fill="#8a5c38" stroke="#24130a" stroke-width="2"/><path d="M${x0 - 4} ${y + H * .047}h24M${x0 - 4} ${y + H * .093}h24" stroke="#24130a" stroke-width="2"/><circle cx="${x0 + 8}" cy="${y + 8}" r="3" fill="#24130a"/><circle cx="${x0 + 8}" cy="${y + H * .14 - 8}" r="3" fill="#24130a"/>`; });
+      return woodCache[key] = g;
+    }
+    const peg = (x, y, r = 5) => `<circle cx="${x}" cy="${y + 2}" r="${r}" fill="#24130a" opacity=".45"/><circle cx="${x}" cy="${y}" r="${r}" fill="#b98a55" stroke="${BURN}" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${r * .38}" fill="${BURN}"/>`;
+    // 一片有厚度的木頭：影子、側邊、表面
+    const slat = (x, y, w, h, r, face, edge, seed = 1) => `<rect x="${x + 4}" y="${y + 9}" width="${w}" height="${h}" rx="${r}" fill="#000" opacity=".3"/><rect x="${x}" y="${y + 5}" width="${w}" height="${h}" rx="${r}" fill="${edge}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${face}" stroke="${BURN}" stroke-width="1.8"/>` + grain(x + 2, y + 2, w - 4, h - 4, BURN, .22, Math.max(2, Math.round(h / 9)), seed);
+    const wheel = (x, y, r, teeth, turn, face = '#d9b077', edge = '#7a4f2a') => `<g opacity=".3">${cog(x + 4, y + 9, r, teeth, turn, '#000')}</g>` + cog(x, y + 5, r, teeth, turn, edge) + cog(x, y, r, teeth, turn, face);
+    // ── 分寶之書：古董機關盒。木紋用畫布算一次，存成圖片重複使用 ──
+    const texCache = {};
+    function woodTex(w, h, cols, seed) {
+      const key = [w, h, seed].join('_'); if (texCache[key]) return texCache[key];
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const g = cv.getContext('2d'), img = g.createImageData(w, h);
+      const hash = (x, y) => { const n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453; return n - Math.floor(n); };
+      const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v);
+        return (hash(i, j) * (1 - a) + hash(i + 1, j) * a) * (1 - b) + (hash(i, j + 1) * (1 - a) + hash(i + 1, j + 1) * a) * b; };
+      const fbm = (x, y) => noise(x, y) * .55 + noise(x * 2.1, y * 2.1) * .3 + noise(x * 4.3, y * 4.3) * .15;
+      const rgb = cols.map(c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)));
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const warp = fbm(x / 220, y / 90) * 44 + fbm(x / 60, y / 40) * 5, yy = y + warp;
+        const ring = Math.pow(.5 + .5 * Math.sin(yy * .21 + fbm(x / 120, yy / 26) * 7), 3);
+        const streak = fbm(x / 110, yy / 3.2), figure = fbm(x / 130, y / 110), pore = noise(x / 6, yy / 1.3) > .76 ? .16 : 0;
+        const t = Math.max(0, Math.min(1, streak * .75 + figure * .75 - ring * .24 - pore - .12)) * 2, k = t < 1 ? 0 : 1, u = t - k, o = (y * w + x) * 4;
+        for (let c = 0; c < 3; c++) img.data[o + c] = rgb[k][c] + (rgb[k + 1][c] - rgb[k][c]) * u;
+        img.data[o + 3] = 255;
+      }
+      g.putImageData(img, 0, 0);
+      const bin = atob(cv.toDataURL('image/png').split(',')[1]), buf = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+      return texCache[key] = URL.createObjectURL(new Blob([buf], { type: 'image/png' }));
+    }
+    const TEX = { frame: ['#170a05', '#2c140b', '#4a2313'], top: ['#34190c', '#522c18', '#6f4225'], floor: ['#080302', '#160a05', '#2b160b'] };
+    const picture = (name, x, y, w, h, seed) => `<image href="${woodTex(Math.round(w), Math.round(h), TEX[name], seed)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
+    const BRASS = 'url(#a3brass)', DARK = '#120703';
+    const rivet = (x, y, r = 3.4) => `<circle cx="${x}" cy="${y + 1}" r="${r}" fill="#000" opacity=".5"/><circle cx="${x}" cy="${y}" r="${r}" fill="${BRASS}"/><path d="M${x - r * .65} ${y + r * .35}L${x + r * .65} ${y - r * .35}" stroke="${DARK}" stroke-width=".9"/>`;
+    const DEFSA = '<defs><linearGradient id="a3brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e2a6"/><stop offset=".3" stop-color="#c4974a"/><stop offset=".55" stop-color="#8a6428"/><stop offset=".75" stop-color="#d9b265"/><stop offset="1" stop-color="#6b4a1b"/></linearGradient>'
+      + '<linearGradient id="a3sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".22"/><stop offset=".32" stop-color="#ffd9a0" stop-opacity=".03"/><stop offset=".47" stop-color="#ffe6bd" stop-opacity=".11"/><stop offset=".62" stop-color="#000" stop-opacity=".02"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient></defs>';
+    function antiqueCover(B) {
+      const { x0, x1, y0, y1 } = B, W = x1 - x0, H = y1 - y0;
+      let g = DEFSA + `<rect x="${x0}" y="${y0 + 6}" width="${W}" height="${H}" rx="9" fill="#0d0503"/>`
+        + `<clipPath id="a3cv"><rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="9"/></clipPath><g clip-path="url(#a3cv)">${picture('frame', x0, y0, W, H, 3)}<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="url(#a3sheen)"/></g>`
+        + `<rect x="${x0 + 1}" y="${y0 + 1}" width="${W - 2}" height="${H - 2}" rx="8" fill="none" stroke="#a8704a" stroke-opacity=".55"/>`;
+      // 四角包銅、左側兩個舊銅鉸鏈
+      [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].forEach(([x, y, a, b]) => g += `<path d="M${x} ${y + 9 * b}Q${x} ${y} ${x + 9 * a} ${y}H${x + 46 * a}Q${x + 40 * a} ${y + 14 * b} ${x + 24 * a} ${y + 15 * b}Q${x + 15 * a} ${y + 24 * b} ${x + 14 * a} ${y + 40 * b}Q${x + 7 * a} ${y + 45 * b} ${x} ${y + 46 * b}Z" fill="${BRASS}" stroke="${DARK}" stroke-width="1"/>` + rivet(x + 8 * a, y + 8 * b, 3));
+      [.18, .72].forEach(t => { const y = y0 + H * t; g += `<rect x="${x0 - 4}" y="${y}" width="17" height="${H * .1}" rx="4" fill="${BRASS}" stroke="${DARK}"/>` + rivet(x0 + 4, y + 9, 2.6) + rivet(x0 + 4, y + H * .1 - 9, 2.6); });
+      return g;
+    }
     function drawSmart() {
       const tall = innerHeight > innerWidth, B = book(), { ox, oy } = offs();
       sm.setAttribute('viewBox', tall ? '-32 -12 604 824' : '-40 -12 920 492');
       const cx = (B.x0 + B.x1) / 2 + 10, f = bookDone[S.n] ? 1 : S.fall, mid = SY + SH / 2;
-      const strap = (x, w) => w > 0 ? `<rect x="${x}" y="${mid - 30}" width="${w}" height="60" rx="6" fill="#3b2110" stroke="#12070a" stroke-width="3"/><path d="M${x + 6} ${mid - 21}H${x + w - 6}M${x + 6} ${mid + 21}H${x + w - 6}" stroke="#d8b25a" stroke-width="2" stroke-dasharray="7 6"/>` : '';
+      const strap = (x, w) => w > 0 ? `<rect x="${x + 3}" y="${mid - 22}" width="${w}" height="60" rx="8" fill="#000" opacity=".3"/><rect x="${x}" y="${mid - 25}" width="${w}" height="60" rx="8" fill="#3b2112"/>` + plank(x, mid - 30, w, 60, 8, '#8a5a34') + (w > 60 ? peg(x + 16, mid, 6) + peg(x + w - 16, mid, 6) : '') : '';
       const left = B.x0 + 24 - ox;
       let top = `<text x="${cx}" y="46" class="title">${NAMES[S.n]}</text>`, on = '', off = '';
       const say1 = (t, y = 430, c = 'hint') => top += `<text x="${cx}" y="${y}" class="${c}">${t}</text>`;
@@ -1846,7 +1997,7 @@ function drawClock() {
           on = strap(left, AX - left) + strap(AX + 13 * SU - 6, 40);
           for (let i = 0; i < 13; i++) on += column(i);
           if (!up && !down) on += tag(260, mid + 8, '6×13', true);
-          say1('側邊的鎖：每一排都能往上或往下拉', 408); say1('分成好算的兩群', 434); say1(`向上 ${up} 排　向下 ${down} 排`, 462, 'dim');
+          say1('側邊的鎖：每一排都能往上或往下拉', 390); say1('分成好算的兩群', 416); say1(`向上 ${up} 排　向下 ${down} 排`, 442, 'dim');
         } else {
           const half = k => { const [from, to] = k ? [a, 13] : [0, a]; let h = ''; for (let i = from; i < to; i++) h += column(i, S.done[k]); return h; };
           const m = [AX + a * SU / 2 + S.dx[0], AX + (a + b / 2) * SU + S.dx[1]], lift = [S.col[0] * LIFT, S.col[12] * LIFT];
@@ -1866,21 +2017,91 @@ function drawClock() {
         off = DEFS + sink(p, p.top, 0, 4, 1, pull, null) + sink(p, p.mid, 1, 4, 1, pull, [true, false, false, false]) + sink(p, p.low, 2, 7, open, pull, S.cross) // 上面兩道早就打開了
           + (pull < 1 && flip === 1 ? belt(p, B, p.low, code(), open < .5) : ''); // 鎖住時皮帶壓在鎖座上
         if (!bookDone[1]) on += `<g opacity="${1 - f}">`
-          + `<rect x="${p.knob[0] - 62}" y="${p.knob[1] - 18}" width="124" height="36" rx="10" fill="#8a3b2e" stroke="#ffd257" stroke-width="3"/>` + tag(p.knob[0], p.knob[1] + 8, '開鎖') + '</g>';
+          + `<rect x="${p.knob[0] - 62}" y="${p.knob[1] - 14}" width="124" height="36" rx="10" fill="#7a4f2a"/>` + plank(p.knob[0] - 62, p.knob[1] - 18, 124, 36, 10, '#e3bd85') + `<text x="${p.knob[0]}" y="${p.knob[1] + 8}" class="ink">開鎖</text>` + '</g>';
         else if (!opened[1] && flip === 1) on += `<g class="free"><text x="${p.knob[0]}" y="${p.knob[1] + 8}" class="hint">⇦ 翻開</text></g>`;
-      } else { say1('這本書的機關還在設計中', 200, 'dim'); say1('拉開側邊的書扣看看', 246); }
+      } else { // 第三本：滾珠轉盤鎖（木製機關書，不顯示任何算式）
+        const p = marblePos(B), run = S.run, done = bookDone[2] || S.step3 === 'out' || S.step3 === 'pull';
+        const t = run ? run.t : -1e4, r3 = run ? rolling(p, run.n, run.c, t) : { g: '', top: '', piles: [0, 0, 0], dial: 0, turn: 0, bad: -1 };
+        const x = p.dx, y = p.dy, filled = S.seq.length + r3.turn, turned = filled * Math.PI / 6, pull = bookDone[2] ? PULL : S.pull;
+        const px = B.x0 + 20, py = B.y0 + 20, pw = B.x1 - B.x0 - 40, ph = B.y1 - B.y0 - 40;
+        // 上層胡桃木面板
+        let g = `<rect x="${px - 2}" y="${py - 2}" width="${pw + 4}" height="${ph + 5}" rx="7" fill="#0b0402"/><clipPath id="a3top"><rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="5"/></clipPath><g clip-path="url(#a3top)">${picture('top', px, py, pw, ph, 8)}<rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="url(#a3sheen)"/></g><rect x="${px + 4}" y="${py + 4}" width="${pw - 8}" height="${ph - 8}" rx="3" fill="none" stroke="#c9a056" stroke-opacity=".8" stroke-width="1.2"/>`;
+        // 鏤空：所有洞合成一個形狀，切邊有燒痕，露出下層胡桃木
+        const mids = p.pile.map(([a, b]) => (a + b) / 2);
+        const paths = [[[p.fx, 94], [p.X(.36), p.A - 6], [p.X(.57), p.A - 6], [p.X(.72), p.Bt - 6], [p.dx, p.Bt - 6], [p.dx, y - 60]],
+          [[p.X(.24), 150], [mids[0], 374], [mids[0], 400]], [[p.X(.67), 196], [mids[1], 374], [mids[1], 400]], [[p.X(.69), 200], [mids[2], 374], [mids[2], 400]]];
+        const box = (l, top, w, h, r) => `M${l + r} ${top}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+        const round = (cx, cy, r) => `M${cx - r} ${cy}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0z`;
+        const holes = [box(p.fx - 39, 63, 78, 48, 20), box(p.X(.14) - 9, 87, p.X(.34) - p.X(.14) + 36, 91, 16), box(p.X(.58) - 9, 129, p.X(.76) - p.X(.58) + 36, 91, 16), box(p.X(.355), p.A - 27, p.X(.572) - p.X(.355), 30, 12),
+          ...p.pile.map(([a, b]) => box(a, 387, b - a, 62, 12)), round(x, y, 77), round(x - 78, y + 44, 28), box(x - 13, y + 60, 26, 100, 12)];
+        paths.forEach(q => q.forEach((v, i) => { if (!i) return; const [ax, ay] = q[i - 1], [bx, by] = v, l = Math.hypot(bx - ax, by - ay) || 1, nx = -(by - ay) / l * 10, ny = (bx - ax) / l * 10;
+          holes.push(`M${ax - nx} ${ay - ny}L${bx - nx} ${by - ny}L${bx + nx} ${by + ny}L${ax + nx} ${ay + ny}z`, round(ax, ay, 10), round(bx, by, 10)); }));
+        const all = (fill, extra = '') => holes.map(d => `<path d="${d}" fill="${fill}" ${extra}/>`).join('');
+        g += `<clipPath id="w3plate"><rect x="${px + 2}" y="${py + 2}" width="${pw - 4}" height="${ph - 4}"/></clipPath><clipPath id="w3hole">${holes.map(d => `<path d="${d}"/>`).join('')}</clipPath><clipPath id="w3in">${holes.map(d => `<path d="${d}" transform="translate(3 6)"/>`).join('')}</clipPath><g clip-path="url(#w3plate)">`
+          + all('#d09a63', `opacity=".7" transform="translate(1 2)"`) + all('#0c0402', `stroke="#0c0402" stroke-width="2.4"`)
+          + `<g clip-path="url(#w3hole)"><rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="#030100"/><g clip-path="url(#w3in)">${picture('floor', px, py, pw, ph, 21)}</g></g></g>`;
+        // 嵌金標題
+        g += `<text x="${cx}" y="48" class="gilt">${NAMES[2]}</text>` + [-1, 1].map(s => `<path d="M${cx + s * 84} 39h${s * 56}" stroke="#c9a056" stroke-width="1.2"/><path d="M${cx + s * 78} 39l${s * 6} -4l${s * 6} 4l${-s * 6} 4z" fill="#e9c77a"/>`).join('');
+        S.piles.forEach((list, k) => [...list].forEach((c, i) => g += bead(...spot(p, k, i), c, 5.2)));
+        g += r3.g;
+        // 壓在管道上方的黑檀木栓，兩端包銅，跟著轉盤一起抽出
+        const rail = (bx, by, w, h) => `<rect x="${bx + 3}" y="${by + 7}" width="${w}" height="${h}" rx="4" fill="#000" opacity=".45"/><rect x="${bx}" y="${by}" width="${w}" height="${h}" rx="4" fill="#1d0d08"/><path d="M${bx + 4} ${by + 2}H${bx + w - 4}" stroke="#b47a52" stroke-opacity=".6"/><path d="M${bx + 6} ${by + h * .38}C${bx + w * .3} ${by + h * .2} ${bx + w * .6} ${by + h * .62} ${bx + w - 6} ${by + h * .42}M${bx + 6} ${by + h * .72}C${bx + w * .4} ${by + h * .84} ${bx + w * .7} ${by + h * .55} ${bx + w - 6} ${by + h * .7}" fill="none" stroke="#6e3d24" stroke-opacity=".55"/>`;
+        g += `<g transform="translate(${pull} 0)">${rail(p.L - 4, y - 15, x - p.L + 4, 30)}<rect x="${p.L - 6}" y="${y - 17}" width="34" height="34" rx="5" fill="${BRASS}" stroke="${DARK}"/><circle cx="${p.L + 11}" cy="${y}" r="7" fill="#1d0d08" stroke="#f7e2a6" stroke-width=".8"/></g>`
+          + [p.X(.14), p.X(.48)].map(bx => `<rect x="${bx - 8}" y="${y - 24}" width="16" height="48" rx="4" fill="${BRASS}" stroke="${DARK}"/>` + rivet(bx, y - 18, 2.8) + rivet(bx, y + 18, 2.8)).join('');
+        // 插銷與小齒輪
+        const reach = done ? y + 80 : 420;
+        g += `<rect x="${x - 5}" y="${y + 56}" width="10" height="${reach - y - 56}" rx="4" fill="${BRASS}" stroke="${DARK}"/><rect x="${x - 17}" y="405" width="34" height="12" rx="3" fill="${BRASS}" stroke="${DARK}"/>` + rivet(x - 11, 411, 2.4) + rivet(x + 11, 411, 2.4);
+        g += wheel(x - 78, y + 44, 24, 10, -turned * 3 + S.pull / 14, BRASS, '#4a3010') + rivet(x - 78, y + 44, 6);
+        // 銅漏斗
+        g += `<path d="M${p.fx - 30} 76Q${p.fx - 24} 97 ${p.fx - 9} 100v8h18v-8Q${p.fx + 24} 97 ${p.fx + 30} 76z" fill="${BRASS}" stroke="${DARK}" stroke-width="1.2"/><ellipse cx="${p.fx}" cy="76" rx="32" ry="8.5" fill="${BRASS}" stroke="${DARK}" stroke-width="1.2"/><ellipse cx="${p.fx}" cy="76.5" rx="25" ry="5.2" fill="#0c0402"/>`;
+        if (sg && sg.what === 'bag') g += `<circle cx="${p.fx}" cy="80" r="52" fill="url(#g3glow)"/><ellipse cx="${p.fx}" cy="76" rx="32" ry="8.5" fill="none" stroke="#fff6b0" stroke-width="3"/>`;
+        // 兩個機關匣：黑檀蓋板，銅框窺孔，裡面的銅齒輪在珠子經過時轉動
+        const casket = (a, b, top, h, busy) => { const bx = p.X(a), w = p.X(b) - bx, mx = bx + w / 2, my = top + h / 2, turn = busy ? t / 220 : .3;
+          return wheel(bx + w - 3, top + 8, 20, 12, turn, BRASS, '#4a3010') + wheel(bx + 8, top + 2, 13, 9, -turn * 1.5, BRASS, '#4a3010')
+            + rail(bx, top, w, h) + `<rect x="${bx + 5}" y="${top + 5}" width="${w - 10}" height="${h - 10}" rx="3" fill="none" stroke="#c9a056" stroke-width="1"/>`
+            + `<circle cx="${mx}" cy="${my}" r="${h * .33}" fill="${BRASS}" stroke="${DARK}"/><circle cx="${mx}" cy="${my}" r="${h * .25}" fill="${busy ? '#e9a645' : '#0c0402'}"/>` + cog(mx, my, h * .2, 9, turn, busy ? '#7a4a12' : '#6e5124')
+            + `<path d="M${mx - h * .17} ${my - h * .08}q${h * .06} ${-h * .12} ${h * .2} ${-h * .13}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>`
+            + [[bx + 10, top + 10], [bx + w - 10, top + 10], [bx + 10, top + h - 10], [bx + w - 10, top + h - 10]].map(q => rivet(...q, 3)).join('');
+        };
+        g += casket(.14, .34, 100, 66, t > 620 && t < 2200) + casket(.58, .76, 142, 66, t > 3400 && t < 4900);
+        if (done && !opened[2] && flip === 1 && bookDone[2]) g += `<g class="free"><text x="${p.X(.36)}" y="348" class="gilt small">⇦ 翻開</text></g>`;
+        on = DEFS3 + DEFSA + `<g opacity="${1 - f * .15}">${g}</g>`;
+        top = '';
+        // 轉盤鎖：木頭轉盤，12 個彩色鑽孔
+        const shake = S.wob, wrong = run ? (r3.bad >= 0 && r3.dial > r3.bad) : S.bad;
+        let dial = wheel(x, y, 71, 28, turned, BRASS, '#4a3010') + `<circle cx="${x}" cy="${y}" r="62" fill="#0c0402"/><clipPath id="a3dial"><circle cx="${x}" cy="${y}" r="60"/></clipPath><g clip-path="url(#a3dial)">${picture('top', x - 60, y - 60, 120, 120, 33)}<rect x="${x - 60}" y="${y - 60}" width="120" height="120" fill="url(#a3sheen)"/></g>`
+          + [58, 33].map(r => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#c9a056" stroke-width="1"/>`).join('');
+        if (done) dial += `<circle cx="${x}" cy="${y}" r="80" fill="url(#g3glow)"/>`;
+        const inside = S.seq + (run ? run.c.repeat(r3.dial) : '');
+        for (let k = 0; k < 12; k++) { const an = (-90 - 30 * k + 30 * filled) * Math.PI / 180, nx = x + 46 * Math.cos(an), ny = y + 46 * Math.sin(an);
+          dial += `<circle cx="${nx}" cy="${ny}" r="11.5" fill="${BRASS}" stroke="${DARK}"/><circle cx="${nx}" cy="${ny}" r="9" fill="${RING[k] === 'R' ? '#d9928a' : '#94bcd6'}"/><path d="M${nx - 8} ${ny - 2}A8.5 8.5 0 0 1 ${nx + 8} ${ny - 2}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2.5"/>`;
+          if (k < inside.length) dial += bead(nx, ny, inside[k], 8);
+          if ((k < inside.length && inside[k] !== RING[k]) || (wrong && S.bad && k === S.seq.length)) dial += `<circle cx="${nx}" cy="${ny}" r="13" fill="none" stroke="#ff3b30" stroke-width="4"/>`;
+        }
+        dial += `<circle cx="${x}" cy="${y + 3}" r="23" fill="#000" opacity=".5"/><circle cx="${x}" cy="${y}" r="23" fill="${BRASS}" stroke="${DARK}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="17" fill="none" stroke="${DARK}" stroke-opacity=".5"/><circle cx="${x}" cy="${y - 5}" r="5.5" fill="${done ? '#2f9e77' : DARK}"/><path d="M${x - 2.5} ${y - 1}h5l3 13h-11z" fill="${done ? '#2f9e77' : DARK}"/>`
+          + `<path d="M${x - 8} ${y - 85}h16l-8 17z" fill="${BRASS}" stroke="${DARK}"/>`
+          + `<path d="M${x + 20} ${y - 77}A79 79 0 0 1 ${x + 55} ${y - 57}" fill="none" stroke="#c9a056" stroke-width="2" stroke-linecap="round"/><path d="M${x + 62} ${y - 50}l-12 -2l8 -9z" fill="#e9c77a"/>`;
+        const hint = done && !bookDone[2] && !pull ? `<g class="nudge"><text x="${x - 4}" y="${y + 112}" class="tag">拉開 ⇨</text></g>` : '';
+        off = DEFS + DEFSA + `<g opacity="${Math.max(0, Math.min(1, (flip - .6) * 3))}"><g transform="translate(${pull + shake} 0)"${done && !bookDone[2] ? ' style="cursor:grab"' : ''}>${dial}</g>${hint}</g>` + r3.top;
+        // 放在桌上的寶袋
+        if (!done) BAGS.forEach(([n, c], i) => { const [bx, by] = p.bag(i);
+          if (S.used[i] || (sg && sg.what === 'bag' && sg.i === i)) off += `<ellipse cx="${bx}" cy="${by + 33}" rx="32" ry="8" fill="#000" opacity=".25"/>`;
+          else off += sack(bx, by, n, c, book().tall ? 1.05 : 1.2); });
+        if (sg && sg.what === 'bag') off += sack(sg.x, sg.y, ...BAGS[sg.i], 1.25);
+        if (run && t < 700) off += `<g opacity="${t < 450 ? 1 : (700 - t) / 250}" transform="rotate(${-130 * Math.min(1, t / 250)} ${p.fx + 16} 56)">${sack(p.fx + 16, 56, run.n, run.c, .85)}</g>`;
+      }
       const at = t => `<g transform="translate(${ox} ${oy})">${t}</g>`;
       let g = pages(B) + cover(B, at(on) + (f === 1 ? '' : top));
       if (flip === 1 && f === 1) g += top;
-      if (S.n === 1 || (flip === 1 && !opened[S.n])) g += at(off);
+      if (S.n >= 1 || (flip === 1 && !opened[S.n])) g += at(off);
       const rx = tall ? 20 : 650, ry = tall ? 510 : 20;
-      const spell = S.n === 0 || (S.n === 1 && bookDone[1]);
+      const spell = S.n === 0 || (S.n === 1 && bookDone[1]); // 第三本不顯示算式
       if (spell) {
-        g += `<rect x="${rx - 10}" y="${ry - 12}" width="${tall ? 500 : 232}" height="${tall ? 290 : 440}" rx="6" fill="#f2dca6" stroke="#8a6a2e" stroke-width="4"/>`;
+        g += `<rect x="${rx - 10}" y="${ry - 6}" width="${tall ? 500 : 232}" height="${tall ? 290 : 440}" rx="8" fill="#7a4f2a"/>` + plank(rx - 10, ry - 12, tall ? 500 : 232, tall ? 290 : 440, 8, '#dcb47c') + [[rx + (tall ? 476 : 208), ry + 2], [rx + (tall ? 476 : 208), ry + (tall ? 264 : 414)]].map(q => peg(...q)).join('');
         let y = ry + 22;
         S.log.forEach(t => { if (!t.startsWith('＝')) y += y > ry + 22 ? 14 : 0; g += `<text x="${rx + (t.startsWith('＝') ? 14 : 2)}" y="${y}" class="log">${t}</text>`; y += tall ? 32 : 38; });
       }
-      sm.innerHTML = g;
+      sm.innerHTML = DEFS + g;
     }
     function spark(x, y) {
       let g = `<g class="fx" pointer-events="none"><circle class="ring" cx="${x}" cy="${y}" r="60"/>`;
@@ -1898,10 +2119,10 @@ function drawClock() {
     function unlatch(n) { // 鎖掉開
       beep(150, 0.25, 'square'); setTimeout(() => beep(1200, 0.08, 'square'), 180);
       const step = () => {
-        S.fall = Math.min(1, S.fall + (n === 1 ? .016 : .05)); drawSmart();
+        S.fall = Math.min(1, S.fall + (n === 2 ? .12 : n ? .016 : .05)); drawSmart();
         if (S.fall < 1) return requestAnimationFrame(step);
         S.fall = 0; S.busy = false; bookDone[n] = true; drawSmart();
-        $('smartMsg').textContent = n === 1 ? '鎖鏈沉進洞裡了！抓住封面往左翻開。' : '鎖打開了！抓住右側的書扣，往左把封面翻開。';
+        $('smartMsg').textContent = n === 2 ? '鎖拉開了！抓住封面往左翻開。' : n === 1 ? '鎖鏈沉進洞裡了！抓住封面往左翻開。' : '鎖打開了！抓住右側的書扣，往左把封面翻開。';
       };
       step();
     }
@@ -1945,6 +2166,41 @@ function drawClock() {
       drawSmart(); $('smartMsg').textContent = '鎖打開了！';
       setTimeout(() => { beep(70, 1.2, 'sawtooth'); unlatch(1); }, 1100);
     }
+    function newPuzzle() { S.pull = 0; S.seq = ''; S.piles = ['', '', '']; S.used = Array(8).fill(false); S.run = null; S.wob = 0; S.bad = false; }
+    function pour(i) { // 倒一袋
+      const [n, c] = BAGS[i], m = n / 6, bad = firstBad(n, c), count = bad < 0 ? m : bad + 1, end = DROP + count * EACH + 300, t0 = performance.now(); let last = 0, hit = 0;
+      S.used[i] = true; S.busy = true; $('smartMsg').textContent = '';
+      const speed = S.seq.length ? 1.5 : 1;
+      const step = () => {
+        const t = (performance.now() - t0) * speed, k = Math.floor(t / 110);
+        S.run = { n, c, t }; drawSmart();
+        if (k !== last && ((t > 200 && t < 1100) || (t > 1300 && t < 2500) || (t > 3000 && t < 5000))) { last = k; beep(850 + (k % 5) * 90, 0.02, 'square'); }
+        if (hit < count && t > DROP + hit * EACH + 300) { beep(hit === bad ? 160 : 520 + (S.seq.length + hit) * 55, hit === bad ? 0.4 : 0.1, hit === bad ? 'sawtooth' : 'triangle'); hit++; }
+        if (t < end) return requestAnimationFrame(step);
+        S.run = null;
+        S.piles = [S.piles[0] + c.repeat(n / 2), S.piles[1] + c.repeat(m), S.piles[2] + c.repeat(m)];
+        S.seq += c.repeat(bad < 0 ? m : bad); S.bad = bad >= 0; landed();
+      };
+      step();
+    }
+    function sway(done) { // 轉盤卡住晃幾下
+      const t0 = performance.now();
+      const step = () => { const t = performance.now() - t0; S.wob = t < 800 ? 6 * Math.sin(t / 40) * (1 - t / 800) : 0; drawSmart(); if (t < 800) return requestAnimationFrame(step); done(); };
+      step();
+    }
+    function landed() {
+      if (S.bad) {
+        $('smartMsg').textContent = '顏色對不上，轉盤卡住了！珠子全部滾回袋子。';
+        return sway(() => setTimeout(() => { newPuzzle(); S.busy = false; drawSmart(); }, 1300));
+      }
+      if (S.seq.length === 12) {
+        S.step3 = 'pull'; S.log = []; S.busy = false;
+        [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, 0.25, 'triangle'), i * 110));
+        drawSmart(); const p = marblePos(book()); spark(p.dx, p.dy); $('smartMsg').textContent = '十二個凹槽全部對上了！抓住轉盤，往右拉開。';
+        return;
+      }
+      S.busy = false; drawSmart();
+    }
     function swing(to) { // 翻到定位
       S.busy = true;
       const step = () => {
@@ -1967,7 +2223,7 @@ function drawClock() {
       }
       if (bookDone[S.n]) {
         const B = book();
-        if (S.n === 1 ? x < B.x0 || x > B.x1 + 70 : x < B.x1 - 110 || Math.abs(y - (B.y0 + B.y1) / 2) > 90) return;
+        if (S.n >= 1 ? x < B.x0 || x > B.x1 + 70 : x < B.x1 - 110 || Math.abs(y - (B.y0 + B.y1) / 2) > 90) return;
         sg = { what: 'open' }; sm.setPointerCapture(e.pointerId); return;
       }
       x -= offs().ox; y -= offs().oy;
@@ -1982,6 +2238,14 @@ function drawClock() {
         const i = Math.floor((x - left) / p.u);
         if (i < 0 || i > 6 || y < p.low - 6 || y > p.low + 6 * p.u + 6) return;
         S.cross[i] = !S.cross[i]; beep(S.cross[i] ? 620 : 380, 0.05, 'square'); $('smartMsg').textContent = ''; return drawSmart();
+      } else if (S.n === 2 && S.step3 === 'pull') { // 抓住轉盤往右拉
+        const p = marblePos(book());
+        if (Math.hypot(x - p.dx - S.pull, y - p.dy) > 88) return;
+        sg = { what: 'pull', x0: x - S.pull };
+      } else if (S.n === 2 && S.step3 !== 'out') { // 抓起桌上的寶袋
+        const p = marblePos(book()), i = BAGS.findIndex((b, i) => { const [bx, by] = p.bag(i); return !S.used[i] && Math.abs(x - bx) < 46 && Math.abs(y - by) < 56; });
+        if (i < 0) return;
+        sg = { what: 'bag', i, x, y };
       } else return;
       sm.setPointerCapture(e.pointerId); $('smartMsg').textContent = ''; drawSmart();
     };
@@ -1995,7 +2259,14 @@ function drawClock() {
         const d = y < sg.y ? -1 : 1, c = Math.max(0, Math.min(12, Math.floor((x - AX) / SU)));
         for (let i = Math.min(c, sg.last); i <= Math.max(c, sg.last); i++) if (S.col[i] !== d) { S.col[i] = d; beep(d < 0 ? 620 : 380, 0.03, 'square'); }
         sg.last = c;
-      } else if (sg.what === 'half') {
+      } else if (sg.what === 'bag') { sg.x = x; sg.y = y; }
+      else if (sg.what === 'pull') {
+        const d = Math.max(0, Math.min(PULL, x - sg.x0));
+        if (Math.floor(d / 11) !== Math.floor(S.pull / 11)) beep(300 + d * 6, 0.03, 'square');
+        S.pull = d;
+        if (d >= PULL) { sg = null; S.step3 = 'out'; S.busy = true; return unlatch(2); }
+      }
+      else if (sg.what === 'half') {
         const k = sg.k, d = Math.max(0, Math.min(46, (x - sg.x) * (k ? 1 : -1)));
         S.dx[k] = k ? d : -d;
         if (d >= 46) { S.done[k] = true; sg = null; beep(440, 0.1, 'square'); if (S.done[0] && S.done[1]) return pulled(); }
@@ -2006,6 +2277,8 @@ function drawClock() {
       if (!sg) return;
       const h = sg; sg = null;
       if (h.what === 'open') { const go = flip < .6; if (go) { beep(300, 0.3, 'triangle'); $('smartMsg').textContent = ''; } return swing(go ? .07 : 1); }
+      if (h.what === 'bag') { const p = marblePos(book()); if (Math.hypot(h.x - p.fx, h.y - 80) < 85) return pour(h.i); }
+      if (h.what === 'pull') S.pull = 0;
       if (h.what === 'col') {
         const a = grouped();
         if (a) { S.cut = a; S.log = ['6 × 13', `＝ 6 × (${a} ＋ ${13 - a})`]; beep(880, 0.2, 'triangle'); }
@@ -2016,11 +2289,11 @@ function drawClock() {
     };
     function openSmart(n) {
       if (S.busy) return;
-      logs[S.n] = S.log; S.n = n; S.log = logs[n]; flip = opened[n] ? .07 : 1; $('smartMsg').textContent = bookDone[n] && !opened[n] ? (n === 1 ? '抓住封面往左翻開。' : '抓住右側的書扣，往左把封面翻開。') : ''; drawSmart(); $('smart').hidden = false;
+      logs[S.n] = S.log; S.n = n; S.log = logs[n]; flip = opened[n] ? .07 : 1; $('smartMsg').textContent = bookDone[n] && !opened[n] ? (n >= 1 ? '抓住封面往左翻開。' : '抓住右側的書扣，往左把封面翻開。') : n === 2 ? (S.step3 === 'pull' ? '抓住轉盤，往右拉開。' : '把桌上的珠子袋拖進左上角的漏斗。') : ''; drawSmart(); $('smart').hidden = false;
     }
     $('smartClose').onclick = () => { $('smart').hidden = true; };
     addEventListener('resize', () => { if (!$('smart').hidden) drawSmart(); });
-    const keys = [false, false, false], BOOKS = [['智慧之書', '#8a3b2e'], ['借還之書', '#2e5a6b'], ['祕密之書', '#6b4a7a']];
+    const keys = [false, false, false], BOOKS = [['智慧之書', '#8a3b2e'], ['借還之書', '#2e5a6b'], ['分寶之書', '#6b4a7a']];
     const say = t => $('shelfMsg').textContent = t;
     let drawerOpen = false;
     const KEY = c => `<svg viewBox="0 0 60 26"><g fill="none" stroke="${c}" stroke-width="5"><circle cx="13" cy="13" r="9"/><path d="M22 13h34M45 13v10M54 13v8"/></g></svg>`;
